@@ -592,6 +592,415 @@ footer {
         flex-direction: column;
     }
 }
+
+/* ====================================================================
+   Import JSON Button, Modal & Toast
+   ==================================================================== */
+
+.import-bar {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.import-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.import-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    margin-top: 0;
+    padding: 11px 22px;
+    background: #1b1d2b;
+    border: 1px solid #4a3e6f;
+    border-radius: 9px;
+    color: #f4f4f8;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.import-btn:hover {
+    border-color: #f5bb45;
+    background: #24243a;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(245, 187, 69, 0.15);
+}
+
+.import-btn:focus-visible {
+    outline: 2px solid #f5bb45;
+    outline-offset: 2px;
+}
+
+.paste-textarea {
+    width: 100%;
+    min-height: 220px;
+    max-height: 420px;
+    padding: 14px;
+    background: #10111b;
+    border: 1px solid #383b51;
+    border-radius: 9px;
+    color: #e5e4ee;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.paste-textarea:focus {
+    border-color: #a17aff;
+    box-shadow: 0 0 0 2px rgba(161, 122, 255, 0.2);
+}
+
+.paste-textarea::placeholder {
+    color: #6d7087;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.paste-error-banner {
+    background: rgba(255, 116, 116, 0.12);
+    border: 1px solid #ff7474;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #ff9999;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 9, 15, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-dialog {
+    background: #171826;
+    border: 1px solid #36394f;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPopIn {
+    from { transform: scale(0.96); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #282a3d;
+    background: #141522;
+}
+
+.modal-header h3 {
+    font-size: 18px;
+    color: #f4f4f8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.tag-pill {
+    font-size: 11px;
+    background: #252238;
+    color: #bb9aff;
+    border: 1px solid #5d429a;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    color: #888ba2;
+    font-size: 24px;
+    cursor: pointer;
+    width: auto;
+    padding: 0 4px;
+    margin-top: 0;
+    line-height: 1;
+}
+
+.modal-close-btn:hover {
+    color: #fff;
+    transform: none;
+}
+
+.modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.modal-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #bb9aff;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.modal-section-subtitle {
+    color: #999bad;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.helper-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.helper-summary-card {
+    background: #10111b;
+    border: 1px solid #2d3043;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.helper-summary-card .name {
+    font-weight: 700;
+    font-size: 14px;
+    color: #f4f4f8;
+    margin-bottom: 8px;
+}
+
+.helper-summary-card .detail {
+    font-size: 12px;
+    color: #999bad;
+    line-height: 1.6;
+}
+
+.helper-summary-card .highlight-val {
+    color: #f5bb45;
+    font-weight: 600;
+}
+
+.timer-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 190px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.timer-choice-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #10111b;
+    border: 1px solid #282a3d;
+    border-radius: 9px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.timer-choice-item:hover {
+    border-color: #6343b8;
+    background: #181928;
+}
+
+.timer-choice-item.selected {
+    border-color: #a17aff;
+    background: #231f38;
+}
+
+.timer-choice-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #a17aff;
+    flex-shrink: 0;
+}
+
+.timer-choice-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.timer-choice-info .item-name {
+    color: #e5e4ee;
+    font-weight: 600;
+}
+
+.timer-choice-info .item-time {
+    color: #68e5a2;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.tag-badge {
+    font-size: 10px;
+    background: #2b2540;
+    color: #bb9aff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+    margin-left: 6px;
+}
+
+.modal-empty-notice {
+    color: #888ba2;
+    font-size: 13px;
+    font-style: italic;
+    background: #10111b;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px dashed #2d3043;
+    line-height: 1.5;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid #282a3d;
+    background: #131420;
+}
+
+.modal-footer button {
+    width: auto;
+    margin-top: 0;
+    padding: 12px 22px;
+    font-size: 14px;
+}
+
+.modal-cancel-btn {
+    background: #282a3d;
+    color: #c5c6d2;
+}
+
+.modal-cancel-btn:hover {
+    background: #36394f;
+    color: #fff;
+    transform: none;
+}
+
+.modal-confirm-btn {
+    background: linear-gradient(135deg, #8056ed, #a16cff);
+    color: #fff;
+}
+
+.import-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1e1f30;
+    border: 1px solid #55d99a;
+    color: #fff;
+    padding: 14px 26px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.import-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.import-toast.error-toast {
+    border-color: #ff7474;
+}
+
+@media (max-width: 600px) {
+    .helper-summary-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-footer {
+        flex-direction: column-reverse;
+    }
+    .modal-footer button {
+        width: 100%;
+    }
+    .modal-dialog {
+        max-height: 95vh;
+    }
+    .modal-body {
+        padding: 16px;
+        gap: 16px;
+    }
+    .modal-header,
+    .modal-footer {
+        padding: 14px 16px;
+    }
+    .timer-choice-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
     </style>
 </head>
 <body>
@@ -601,6 +1010,17 @@ footer {
         <div class="logo">⚔️ CLASH OF CLANS</div>
         <h1>Lab &amp; Builder's Apprentice Calculator</h1>
         <p>Calculate time savings and track every boost for both helpers</p>
+        <div class="import-bar">
+            <div class="import-actions">
+                <button type="button" id="btn-import-village" class="import-btn">
+                    <span class="import-icon">📁</span> Upload JSON File
+                </button>
+                <button type="button" id="btn-paste-json" class="import-btn">
+                    <span class="import-icon">📋</span> Paste JSON Text
+                </button>
+            </div>
+            <input type="file" id="input-village-json" accept=".json,application/json" style="display: none;">
+        </div>
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Apprentice calculators">
@@ -621,6 +1041,52 @@ footer {
         <p>Both helpers use the same 23-hour workday cooldown, but each tab tracks its own assignment independently.</p>
     </footer>
 </div>
+
+<!-- ====================================================================
+     Paste Village JSON Modal
+     ==================================================================== -->
+
+<div id="paste-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="paste-modal-title" hidden>
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 id="paste-modal-title">📋 Paste Village JSON</h3>
+            <button type="button" id="paste-modal-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-section-subtitle">
+                Paste your complete Clash of Clans village JSON export below to import helper levels, shared cooldown, and active timers:
+            </p>
+            <textarea id="paste-json-textarea" class="paste-textarea" placeholder="Paste your Clash of Clans village JSON here..." rows="10" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            <div id="paste-error-msg" class="paste-error-banner" style="display: none;"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" id="btn-paste-clear" class="modal-cancel-btn">Clear</button>
+            <button type="button" id="btn-paste-cancel" class="modal-cancel-btn">Cancel</button>
+            <button type="button" id="btn-paste-submit" class="modal-confirm-btn">Import JSON</button>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================================
+     Import Preview Modal & Notification Toast
+     ==================================================================== -->
+
+<div id="import-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 id="modal-title">📥 Import Village Export</h3>
+            <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body">
+            <!-- Dynamically populated -->
+        </div>
+        <div class="modal-footer" id="modal-footer">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+</div>
+
+<div id="import-toast" class="import-toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -1628,7 +2094,7 @@ function createCalculator(cfg) {
         $("reset").addEventListener("click", reset);
     }
 
-    return { cfg, init, calculate, reset, updateCountdown };
+    return { cfg, init, calculate, reset, updateCountdown, setDefaultStart };
 }
 
 /* ====================================================================
@@ -1684,10 +2150,776 @@ function startApp() {
 
     switchTab("lab");
 
+    setupVillageImporter();
+
     setInterval(tickAll, 1000);
 
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden) tickAll();
+    });
+}
+
+/* ====================================================================
+   Clash of Clans Village JSON Importer
+   ==================================================================== */
+
+const COC_DATA = {
+    helpers: {
+        93000000: { name: "Builder's Apprentice", icon: "🔨", key: "builder" },
+        93000001: { name: "Lab Assistant", icon: "🧪", key: "lab" }
+    },
+    names: {
+        1000000: { name: "Wall", icon: "🧱" },
+        1000001: { name: "Town Hall", icon: "🏛️" },
+        1000002: { name: "Cannon", icon: "🛡️" },
+        1000003: { name: "Archer Tower", icon: "🛡️" },
+        1000004: { name: "Mortar", icon: "🛡️" },
+        1000005: { name: "Wizard Tower", icon: "🛡️" },
+        1000006: { name: "Air Defense", icon: "🛡️" },
+        1000007: { name: "Hidden Tesla", icon: "⚡" },
+        1000008: { name: "Gold Storage", icon: "💰" },
+        1000009: { name: "Elixir Storage", icon: "🧪" },
+        1000010: { name: "Dark Elixir Storage", icon: "💎" },
+        1000011: { name: "Gold Mine", icon: "⛏️" },
+        1000012: { name: "Elixir Collector", icon: "🧴" },
+        1000013: { name: "Dark Elixir Drill", icon: "🛢️" },
+        1000014: { name: "Barracks", icon: "⛺" },
+        1000015: { name: "Dark Barracks", icon: "⛺" },
+        1000016: { name: "Spell Factory", icon: "⚗️" },
+        1000017: { name: "Dark Spell Factory", icon: "⚗️" },
+        1000018: { name: "Clan Castle", icon: "🏰" },
+        1000019: { name: "Army Camp", icon: "⛺" },
+        1000020: { name: "Laboratory", icon: "⚗️" },
+        1000021: { name: "Workshop", icon: "🛠️" },
+        1000022: { name: "Barbarian King Altar", icon: "👑" },
+        1000023: { name: "Archer Queen Altar", icon: "👑" },
+        1000024: { name: "Grand Warden Altar", icon: "👑" },
+        1000025: { name: "Air Sweeper", icon: "💨" },
+        1000026: { name: "Royal Champion Altar", icon: "👑" },
+        1000027: { name: "Bomb Tower", icon: "💣" },
+        1000028: { name: "X-Bow", icon: "🎯" },
+        1000029: { name: "Inferno Tower", icon: "🔥" },
+        1000030: { name: "Eagle Artillery", icon: "🦅" },
+        1000031: { name: "Scattershot", icon: "🪨" },
+        1000032: { name: "Siege Workshop", icon: "🛠️" },
+        1000059: { name: "Spell Tower", icon: "🔮" },
+        1000067: { name: "Monolith", icon: "🗿" },
+        1000070: { name: "Builder's Hut", icon: "🛖" },
+        1000071: { name: "Pet House", icon: "🐾" },
+        1000093: { name: "Blacksmith", icon: "⚒️" },
+        1000097: { name: "Crafting / Modules", icon: "⚙️" },
+        // Units
+        4000000: { name: "Barbarian", icon: "⚔️" },
+        4000001: { name: "Archer", icon: "🏹" },
+        4000002: { name: "Goblin", icon: "💰" },
+        4000003: { name: "Giant", icon: "🥊" },
+        4000004: { name: "Wall Breaker", icon: "💣" },
+        4000005: { name: "Balloon", icon: "🎈" },
+        4000006: { name: "Wizard", icon: "🧙" },
+        4000007: { name: "Healer", icon: "🧚" },
+        4000008: { name: "Dragon", icon: "🐉" },
+        4000009: { name: "P.E.K.K.A", icon: "🤖" },
+        4000010: { name: "Minion", icon: "🦇" },
+        4000011: { name: "Hog Rider", icon: "🐗" },
+        4000012: { name: "Valkyrie", icon: "🪓" },
+        4000013: { name: "Golem", icon: "🪨" },
+        4000014: { name: "Witch", icon: "🧙‍♀️" },
+        4000015: { name: "Lava Hound", icon: "🐕" },
+        4000016: { name: "Bowler", icon: "🎳" },
+        4000017: { name: "Baby Dragon", icon: "🐲" },
+        4000018: { name: "Miner", icon: "⛏️" },
+        4000022: { name: "Super Barbarian", icon: "⚔️" },
+        4000023: { name: "Super Archer", icon: "🏹" },
+        4000024: { name: "Super Wall Breaker", icon: "💣" },
+        4000025: { name: "Super Giant", icon: "🥊" },
+        4000051: { name: "Wall Wrecker", icon: "🚜" },
+        4000052: { name: "Battle Blimp", icon: "🛸" },
+        4000053: { name: "Yeti", icon: "❄️" },
+        4000058: { name: "Ice Golem", icon: "🧊" },
+        4000059: { name: "Electro Dragon", icon: "⚡" },
+        4000062: { name: "Stone Slammer", icon: "🪨" },
+        4000082: { name: "Headhunter", icon: "🎯" },
+        4000086: { name: "Dragon Rider", icon: "🐲" },
+        4000090: { name: "Electro Titan", icon: "⚡" },
+        4000098: { name: "Root Rider", icon: "🌳" },
+        4000110: { name: "Druid", icon: "🌿" },
+        // Spells
+        26000000: { name: "Lightning Spell", icon: "⚡" },
+        26000001: { name: "Healing Spell", icon: "💖" },
+        26000002: { name: "Rage Spell", icon: "😡" },
+        26000003: { name: "Jump Spell", icon: "🦘" },
+        26000004: { name: "Freeze Spell", icon: "❄️" },
+        26000005: { name: "Poison Spell", icon: "☠️" },
+        26000006: { name: "Earthquake Spell", icon: "🌋" },
+        26000007: { name: "Haste Spell", icon: "💨" },
+        26000008: { name: "Clone Spell", icon: "👥" },
+        26000009: { name: "Skeleton Spell", icon: "💀" },
+        26000010: { name: "Bat Spell", icon: "🦇" },
+        26000011: { name: "Invisibility Spell", icon: "👻" },
+        26000016: { name: "Recall Spell", icon: "🔄" },
+        26000017: { name: "Overgrowth Spell", icon: "🌱" },
+        26000028: { name: "Revive Spell", icon: "✨" }
+    }
+};
+
+function getEntityInfo(id, defaultIcon, defaultPrefix) {
+    if (COC_DATA.names[id]) {
+        return COC_DATA.names[id];
+    }
+    return { name: `${defaultPrefix} #${id}`, icon: defaultIcon };
+}
+
+function escapeHTML(str) {
+    if (!str) return "";
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function formatSecondsExact(totalSeconds) {
+    if (!totalSeconds || totalSeconds <= 0) return "0s";
+    const d = Math.floor(totalSeconds / 86400);
+    const remD = totalSeconds % 86400;
+    const h = Math.floor(remD / 3600);
+    const remH = remD % 3600;
+    const m = Math.floor(remH / 60);
+    const s = remH % 60;
+    const parts = [];
+    if (d > 0) parts.push(`${d}d`);
+    if (h > 0) parts.push(`${h}h`);
+    if (m > 0) parts.push(`${m}m`);
+    if (s > 0) parts.push(`${s}s`);
+    return parts.join(" ") || "0s";
+}
+
+function parseSecondsToDHMS(totalSeconds) {
+    const s = Math.max(0, Math.floor(totalSeconds || 0));
+    const d = Math.floor(s / 86400);
+    const remD = s % 86400;
+    const h = Math.floor(remD / 3600);
+    const remH = remD % 3600;
+    const m = Math.floor(remH / 60);
+    const sec = remH % 60;
+    return { days: d, hours: h, minutes: m, seconds: sec, totalSeconds: s };
+}
+
+function parseCooldownSeconds(cooldownSeconds) {
+    const maxCooldown = WORKDAY_HOURS * 3600; // 23h = 82800s
+    const clamped = Math.max(0, Math.min(maxCooldown, Math.floor(cooldownSeconds || 0)));
+    const h = Math.floor(clamped / 3600);
+    const remH = clamped % 3600;
+    const m = Math.floor(remH / 60);
+    const s = remH % 60;
+    return { hours: h, minutes: m, seconds: s, totalSeconds: clamped };
+}
+
+function parseVillageJSON(input) {
+    let data;
+    if (typeof input === "string") {
+        try {
+            data = JSON.parse(input);
+        } catch (e) {
+            throw new Error(`Invalid JSON: The text is not a valid JSON document (${e.message}).`);
+        }
+    } else if (input && typeof input === "object" && !Array.isArray(input)) {
+        data = input;
+    } else {
+        throw new Error("Invalid export structure: Root must be a JSON object.");
+    }
+
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw new Error("Invalid export structure: Root must be a JSON object.");
+    }
+
+    if (!Array.isArray(data.helpers)) {
+        throw new Error("Invalid village export: Missing 'helpers' array.");
+    }
+
+    let builderHelper = null;
+    let labHelper = null;
+
+    data.helpers.forEach(h => {
+        if (!h || typeof h.data !== "number") return;
+        if (h.data === 93000000) {
+            builderHelper = h;
+        } else if (h.data === 93000001) {
+            labHelper = h;
+        }
+        // 93000002 and other IDs are ignored per requirements
+    });
+
+    if (!builderHelper && !labHelper) {
+        throw new Error("No apprentice helpers found: Neither Builder's Apprentice (ID 93000000) nor Lab Assistant (ID 93000001) is present in this file.");
+    }
+
+    // Active building upgrades from 'buildings' array
+    const activeBuildings = [];
+    if (Array.isArray(data.buildings)) {
+        data.buildings.forEach(b => {
+            if (b && typeof b.timer === "number" && b.timer > 0) {
+                // Do not treat gear_up as an active upgrade timer
+                if (b.gear_up && b.gear_up !== 0) return;
+
+                const info = getEntityInfo(b.data, "🏠", "Building");
+                activeBuildings.push({
+                    data: b.data,
+                    name: info.name,
+                    icon: info.icon,
+                    lvl: b.lvl || 0,
+                    timer: b.timer,
+                    formattedTimer: formatSecondsExact(b.timer),
+                    parsedTimer: parseSecondsToDHMS(b.timer),
+                    recurrent: Boolean(b.helper_recurrent)
+                });
+            }
+        });
+    }
+
+    // Active research timers from 'units' (and 'spells' for laboratory research)
+    const activeResearch = [];
+    if (Array.isArray(data.units)) {
+        data.units.forEach(u => {
+            if (u && typeof u.timer === "number" && u.timer > 0) {
+                const info = getEntityInfo(u.data, "⚔️", "Unit");
+                activeResearch.push({
+                    data: u.data,
+                    name: info.name,
+                    icon: info.icon,
+                    lvl: u.lvl || 0,
+                    timer: u.timer,
+                    formattedTimer: formatSecondsExact(u.timer),
+                    parsedTimer: parseSecondsToDHMS(u.timer),
+                    type: "Troop"
+                });
+            }
+        });
+    }
+
+    if (Array.isArray(data.spells)) {
+        data.spells.forEach(s => {
+            if (s && typeof s.timer === "number" && s.timer > 0) {
+                const info = getEntityInfo(s.data, "🧪", "Spell");
+                activeResearch.push({
+                    data: s.data,
+                    name: info.name,
+                    icon: info.icon,
+                    lvl: s.lvl || 0,
+                    timer: s.timer,
+                    formattedTimer: formatSecondsExact(s.timer),
+                    parsedTimer: parseSecondsToDHMS(s.timer),
+                    type: "Spell"
+                });
+            }
+        });
+    }
+
+    return {
+        tag: data.tag || null,
+        timestamp: data.timestamp || null,
+        builderHelper,
+        labHelper,
+        builderCooldown: builderHelper ? parseCooldownSeconds(builderHelper.helper_cooldown) : null,
+        labCooldown: labHelper ? parseCooldownSeconds(labHelper.helper_cooldown) : null,
+        activeBuildings,
+        activeResearch
+    };
+}
+
+let currentImportData = null;
+let toastTimeout = null;
+
+function showToast(message, isError) {
+    const toast = document.getElementById("import-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.toggle("error-toast", Boolean(isError));
+    toast.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3500);
+}
+
+function openModal() {
+    const modal = document.getElementById("import-modal");
+    if (!modal) return;
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add("active"));
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    const modal = document.getElementById("import-modal");
+    if (!modal) return;
+    modal.classList.remove("active");
+    setTimeout(() => {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+    }, 200);
+}
+
+function showErrorModal(message) {
+    const title = document.getElementById("modal-title");
+    const body = document.getElementById("modal-body");
+    const footer = document.getElementById("modal-footer");
+
+    title.innerHTML = "<span>❌ Import Failed</span>";
+    body.innerHTML = `
+        <div style="background: rgba(255, 116, 116, 0.12); border: 1px solid #ff7474; border-radius: 10px; padding: 18px; color: #ff9999; font-size: 13px; line-height: 1.6;">
+            <strong style="color: #ff7474; font-size: 14px; display: block; margin-bottom: 6px;">Error Processing Village Export</strong>
+            ${escapeHTML(message)}
+        </div>
+        <p style="color: #999bad; font-size: 13px; line-height: 1.6;">
+            Existing calculator inputs and results have not been altered. Please verify the JSON file is an official Clash of Clans village export.
+        </p>
+    `;
+    footer.innerHTML = `
+        <button type="button" class="modal-confirm-btn" id="modal-err-close-btn">Close</button>
+    `;
+    document.getElementById("modal-err-close-btn").addEventListener("click", closeModal);
+    openModal();
+}
+
+function renderImportModal(parsed) {
+    currentImportData = parsed;
+
+    const title = document.getElementById("modal-title");
+    const body = document.getElementById("modal-body");
+    const footer = document.getElementById("modal-footer");
+
+    const tagBadge = parsed.tag ? `<span class="tag-pill">${escapeHTML(parsed.tag)}</span>` : "";
+    title.innerHTML = `<span>📥 Import Village Export</span> ${tagBadge}`;
+
+    // 1. Helper Summary HTML
+    const labLvl = parsed.labHelper ? Math.max(1, Math.min(CONFIGS.lab.maxLevel, parsed.labHelper.lvl)) : null;
+    const labCd = parsed.labCooldown;
+    const labCdFormatted = labCd ? (labCd.totalSeconds > 0 ? formatSecondsExact(labCd.totalSeconds) : "Ready (0m)") : "--";
+
+    const builderLvl = parsed.builderHelper ? Math.max(1, Math.min(CONFIGS.builder.maxLevel, parsed.builderHelper.lvl)) : null;
+    const builderCd = parsed.builderCooldown;
+    const builderCdFormatted = builderCd ? (builderCd.totalSeconds > 0 ? formatSecondsExact(builderCd.totalSeconds) : "Ready (0m)") : "--";
+
+    let helpersHTML = `
+        <div class="modal-section">
+            <div class="modal-section-title">👥 Detected Helpers</div>
+            <div class="helper-summary-grid">
+                <div class="helper-summary-card">
+                    <div class="name">🧪 Lab Assistant</div>
+                    ${parsed.labHelper ? `
+                        <div class="detail">Level: <span class="highlight-val">Lv. ${labLvl}</span> (+${labLvl}h/boost)</div>
+                        <div class="detail">Shared Cooldown: <span class="highlight-val">${labCdFormatted}</span></div>
+                    ` : `
+                        <div class="detail" style="color: #888ba2;">Not found in export (current values kept)</div>
+                    `}
+                </div>
+                <div class="helper-summary-card">
+                    <div class="name">🔨 Builder's Apprentice</div>
+                    ${parsed.builderHelper ? `
+                        <div class="detail">Level: <span class="highlight-val">Lv. ${builderLvl}</span> (+${builderLvl}h/boost)</div>
+                        <div class="detail">Shared Cooldown: <span class="highlight-val">${builderCdFormatted}</span></div>
+                    ` : `
+                        <div class="detail" style="color: #888ba2;">Not found in export (current values kept)</div>
+                    `}
+                </div>
+            </div>
+        </div>
+    `;
+
+    // 2. Building Upgrades HTML (for Builder's Apprentice)
+    let buildingsHTML = `
+        <div class="modal-section">
+            <div class="modal-section-title">🔨 Builder's Apprentice Upgrade</div>
+    `;
+
+    if (parsed.activeBuildings.length > 0) {
+        buildingsHTML += `
+            <div class="modal-section-subtitle">
+                ${parsed.activeBuildings.length === 1 ? "Active upgrade detected:" : `Detected ${parsed.activeBuildings.length} active upgrades. Select which one to track:`}
+            </div>
+            <div class="timer-choice-list" id="building-timer-choices">
+        `;
+
+        parsed.activeBuildings.forEach((b, idx) => {
+            const isSelected = idx === 0;
+            const recurrentBadge = b.recurrent ? '<span class="tag-badge">Recurrent</span>' : '';
+            buildingsHTML += `
+                <label class="timer-choice-item ${isSelected ? 'selected' : ''}">
+                    <input type="radio" name="import-selected-building" value="${idx}" ${isSelected ? 'checked' : ''}>
+                    <div class="timer-choice-info">
+                        <span class="item-name">${b.icon} ${escapeHTML(b.name)} (Lv. ${b.lvl})${recurrentBadge}</span>
+                        <span class="item-time">${b.formattedTimer}</span>
+                    </div>
+                </label>
+            `;
+        });
+
+        buildingsHTML += `
+                <label class="timer-choice-item">
+                    <input type="radio" name="import-selected-building" value="-1">
+                    <div class="timer-choice-info">
+                        <span class="item-name" style="color: #999bad;">Keep current duration (do not import building timer)</span>
+                        <span class="item-time" style="color: #888ba2;">--</span>
+                    </div>
+                </label>
+            </div>
+        `;
+    } else {
+        buildingsHTML += `
+            <p class="modal-empty-notice">No active building upgrade timers found in this village export. Current building duration will be kept.</p>
+        `;
+    }
+    buildingsHTML += `</div>`;
+
+    // 3. Active Research HTML (for Lab Assistant)
+    let researchHTML = `
+        <div class="modal-section">
+            <div class="modal-section-title">🧪 Lab Assistant Research</div>
+    `;
+
+    if (parsed.activeResearch.length > 0) {
+        researchHTML += `
+            <div class="modal-section-subtitle">
+                ${parsed.activeResearch.length === 1 ? "Active research detected:" : `Detected ${parsed.activeResearch.length} active research timers. Select which one to track:`}
+            </div>
+            <div class="timer-choice-list" id="research-timer-choices">
+        `;
+
+        parsed.activeResearch.forEach((r, idx) => {
+            const isSelected = idx === 0;
+            researchHTML += `
+                <label class="timer-choice-item ${isSelected ? 'selected' : ''}">
+                    <input type="radio" name="import-selected-research" value="${idx}" ${isSelected ? 'checked' : ''}>
+                    <div class="timer-choice-info">
+                        <span class="item-name">${r.icon} ${escapeHTML(r.name)} (Lv. ${r.lvl}) <span class="tag-badge">${r.type}</span></span>
+                        <span class="item-time">${r.formattedTimer}</span>
+                    </div>
+                </label>
+            `;
+        });
+
+        researchHTML += `
+                <label class="timer-choice-item">
+                    <input type="radio" name="import-selected-research" value="-1">
+                    <div class="timer-choice-info">
+                        <span class="item-name" style="color: #999bad;">Keep current duration (do not import research timer)</span>
+                        <span class="item-time" style="color: #888ba2;">--</span>
+                    </div>
+                </label>
+            </div>
+        `;
+    } else {
+        researchHTML += `
+            <p class="modal-empty-notice">No active research timers found in this village export. Current research duration will be kept.</p>
+        `;
+    }
+    researchHTML += `</div>`;
+
+    body.innerHTML = helpersHTML + buildingsHTML + researchHTML;
+
+    footer.innerHTML = `
+        <button type="button" id="modal-cancel-btn" class="modal-cancel-btn">Cancel</button>
+        <button type="button" id="modal-confirm-btn" class="modal-confirm-btn">Confirm &amp; Apply</button>
+    `;
+
+    // Wire radio selection styling
+    body.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener("change", () => {
+            const container = radio.closest(".timer-choice-list");
+            if (container) {
+                container.querySelectorAll(".timer-choice-item").forEach(item => {
+                    const input = item.querySelector('input[type="radio"]');
+                    item.classList.toggle("selected", Boolean(input && input.checked));
+                });
+            }
+        });
+    });
+
+    document.getElementById("modal-cancel-btn").addEventListener("click", closeModal);
+    document.getElementById("modal-confirm-btn").addEventListener("click", onConfirmImport);
+
+    openModal();
+}
+
+function onConfirmImport() {
+    if (!currentImportData) return;
+
+    // Read selected building index
+    let selectedBuildingIdx = -1;
+    const buildingRadio = document.querySelector('input[name="import-selected-building"]:checked');
+    if (buildingRadio) {
+        selectedBuildingIdx = parseInt(buildingRadio.value, 10);
+    }
+
+    // Read selected research index
+    let selectedResearchIdx = -1;
+    const researchRadio = document.querySelector('input[name="import-selected-research"]:checked');
+    if (researchRadio) {
+        selectedResearchIdx = parseInt(researchRadio.value, 10);
+    }
+
+    applyImport(currentImportData, selectedBuildingIdx, selectedResearchIdx);
+}
+
+function applyImport(data, buildingIdx, researchIdx) {
+    try {
+        // 1. Apply Lab Assistant Data
+        if (data.labHelper) {
+            const labLvl = Math.max(1, Math.min(CONFIGS.lab.maxLevel, data.labHelper.lvl));
+            document.getElementById("lab-level").value = String(labLvl);
+
+            if (data.labCooldown) {
+                document.getElementById("lab-cdHours").value = String(data.labCooldown.hours);
+                document.getElementById("lab-cdMinutes").value = String(data.labCooldown.minutes);
+            }
+        }
+
+        if (researchIdx >= 0 && data.activeResearch[researchIdx]) {
+            const res = data.activeResearch[researchIdx];
+            document.getElementById("lab-days").value = String(res.parsedTimer.days);
+            document.getElementById("lab-hours").value = String(res.parsedTimer.hours);
+            document.getElementById("lab-minutes").value = String(res.parsedTimer.minutes);
+            calculators.lab.setDefaultStart();
+        }
+
+        calculators.lab.calculate();
+
+        // 2. Apply Builder's Apprentice Data
+        if (data.builderHelper) {
+            const builderLvl = Math.max(1, Math.min(CONFIGS.builder.maxLevel, data.builderHelper.lvl));
+            document.getElementById("builder-level").value = String(builderLvl);
+
+            if (data.builderCooldown) {
+                document.getElementById("builder-cdHours").value = String(data.builderCooldown.hours);
+                document.getElementById("builder-cdMinutes").value = String(data.builderCooldown.minutes);
+            }
+        }
+
+        if (buildingIdx >= 0 && data.activeBuildings[buildingIdx]) {
+            const bld = data.activeBuildings[buildingIdx];
+            document.getElementById("builder-days").value = String(bld.parsedTimer.days);
+            document.getElementById("builder-hours").value = String(bld.parsedTimer.hours);
+            document.getElementById("builder-minutes").value = String(bld.parsedTimer.minutes);
+            calculators.builder.setDefaultStart();
+        }
+
+        calculators.builder.calculate();
+
+        closeModal();
+        showToast("✅ Village export imported successfully!", false);
+    } catch (err) {
+        console.error("Error applying import:", err);
+        showToast("Error applying import: " + err.message, true);
+    }
+}
+
+function handleFileSelect(file) {
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const jsonText = e.target.result;
+            const parsed = parseVillageJSON(jsonText);
+            renderImportModal(parsed);
+        } catch (err) {
+            showErrorModal(err.message);
+        }
+    };
+    reader.onerror = function() {
+        showErrorModal("Failed to read the selected file.");
+    };
+    reader.readAsText(file);
+}
+
+function openPasteModal() {
+    const modal = document.getElementById("paste-modal");
+    if (!modal) return;
+    const errorEl = document.getElementById("paste-error-msg");
+    if (errorEl) {
+        errorEl.style.display = "none";
+        errorEl.textContent = "";
+    }
+    modal.hidden = false;
+    requestAnimationFrame(() => {
+        modal.classList.add("active");
+        const textarea = document.getElementById("paste-json-textarea");
+        if (textarea) textarea.focus();
+    });
+    document.body.style.overflow = "hidden";
+}
+
+function closePasteModal() {
+    const modal = document.getElementById("paste-modal");
+    if (!modal) return;
+    modal.classList.remove("active");
+    setTimeout(() => {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+    }, 200);
+}
+
+function clearPasteTextarea() {
+    const textarea = document.getElementById("paste-json-textarea");
+    const errorEl = document.getElementById("paste-error-msg");
+    if (textarea) {
+        textarea.value = "";
+        textarea.focus();
+    }
+    if (errorEl) {
+        errorEl.style.display = "none";
+        errorEl.textContent = "";
+    }
+}
+
+function handlePasteSubmit() {
+    const textarea = document.getElementById("paste-json-textarea");
+    const errorEl = document.getElementById("paste-error-msg");
+    const raw = textarea ? textarea.value.trim() : "";
+
+    if (!raw) {
+        if (errorEl) {
+            errorEl.textContent = "Please paste your Clash of Clans village JSON export before importing.";
+            errorEl.style.display = "block";
+        }
+        return;
+    }
+
+    let parsedObj;
+    try {
+        parsedObj = JSON.parse(raw);
+    } catch (e) {
+        if (errorEl) {
+            errorEl.textContent = `Invalid JSON syntax: Unable to parse village data (${e.message}).`;
+            errorEl.style.display = "block";
+        } else {
+            showErrorModal(`Invalid JSON syntax: Unable to parse village data (${e.message}).`);
+        }
+        return;
+    }
+
+    try {
+        // Step 2: Pass parsed object into existing extraction logic
+        const parsed = parseVillageJSON(parsedObj);
+
+        // Step 3: Clear errors, close paste modal, and open the preview modal
+        if (errorEl) {
+            errorEl.style.display = "none";
+            errorEl.textContent = "";
+        }
+        closePasteModal();
+        renderImportModal(parsed);
+    } catch (err) {
+        // Show clear error message without modifying existing calculator values
+        if (errorEl) {
+            errorEl.textContent = err.message;
+            errorEl.style.display = "block";
+        } else {
+            showErrorModal(err.message);
+        }
+    }
+}
+
+function setupVillageImporter() {
+    const importBtn = document.getElementById("btn-import-village");
+    const pasteBtn = document.getElementById("btn-paste-json");
+    const fileInput = document.getElementById("input-village-json");
+    const closeBtn = document.getElementById("modal-close-btn");
+    const modal = document.getElementById("import-modal");
+
+    const pasteModal = document.getElementById("paste-modal");
+    const pasteCloseBtn = document.getElementById("paste-modal-close-btn");
+    const pasteClearBtn = document.getElementById("btn-paste-clear");
+    const pasteCancelBtn = document.getElementById("btn-paste-cancel");
+    const pasteSubmitBtn = document.getElementById("btn-paste-submit");
+
+    if (importBtn && fileInput) {
+        importBtn.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) {
+                handleFileSelect(file);
+            }
+            e.target.value = ""; // Reset so same file can be re-imported
+        });
+    }
+
+    if (pasteBtn) {
+        pasteBtn.addEventListener("click", openPasteModal);
+    }
+
+    if (pasteCloseBtn) {
+        pasteCloseBtn.addEventListener("click", closePasteModal);
+    }
+
+    if (pasteCancelBtn) {
+        pasteCancelBtn.addEventListener("click", closePasteModal);
+    }
+
+    if (pasteClearBtn) {
+        pasteClearBtn.addEventListener("click", clearPasteTextarea);
+    }
+
+    if (pasteSubmitBtn) {
+        pasteSubmitBtn.addEventListener("click", handlePasteSubmit);
+    }
+
+    const pasteTextarea = document.getElementById("paste-json-textarea");
+    if (pasteTextarea) {
+        pasteTextarea.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                e.preventDefault();
+                handlePasteSubmit();
+            }
+        });
+    }
+
+    if (pasteModal) {
+        pasteModal.addEventListener("click", (e) => {
+            if (e.target === pasteModal) {
+                closePasteModal();
+            }
+        });
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+    }
+
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    }
+
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            if (pasteModal && !pasteModal.hidden && pasteModal.classList.contains("active")) {
+                closePasteModal();
+                return;
+            }
+            if (modal && !modal.hidden && modal.classList.contains("active")) {
+                closeModal();
+            }
+        }
+    });
+
+    // Support drag & drop of JSON file onto window
+    window.addEventListener("dragover", (e) => {
+        e.preventDefault();
+    });
+    window.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            const file = e.dataTransfer.files[0];
+            if (file.name.endsWith(".json") || file.type.includes("json")) {
+                handleFileSelect(file);
+            }
+        }
     });
 }
 
