@@ -1,0 +1,1457 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoC Lab Apprentice Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <div class="logo">⚔️ CLASH OF CLANS</div>
+        <h1>Lab Apprentice Calculator</h1>
+        <p>Calculate research time savings and track every boost</p>
+    </header>
+
+    <main>
+        <section class="calculator card">
+            <h2>Research Details</h2>
+
+            <label>Research Duration</label>
+            <div class="time-inputs">
+                <input type="number" id="days" placeholder="Days" min="0" value="0">
+                <input type="number" id="hours" placeholder="Hours" min="0" max="23" value="0">
+                <input type="number" id="minutes" placeholder="Minutes" min="0" max="59" value="0">
+            </div>
+
+            <label for="level">Lab Apprentice Level</label>
+            <select id="level">
+                <option value="1">Level 1 (+1 hour)</option>
+                <option value="2">Level 2 (+2 hours)</option>
+                <option value="3">Level 3 (+3 hours)</option>
+                <option value="4">Level 4 (+4 hours)</option>
+                <option value="5">Level 5 (+5 hours)</option>
+                <option value="6">Level 6 (+6 hours)</option>
+                <option value="7">Level 7 (+7 hours)</option>
+                <option value="8">Level 8 (+8 hours)</option>
+                <option value="9">Level 9 (+9 hours)</option>
+                <option value="10">Level 10 (+10 hours)</option>
+                <option value="11">Level 11 (+11 hours)</option>
+                <option value="12" selected>Level 12 (+12 hours)</option>
+            </select>
+
+            <label for="startDate">Research Start Date & Time</label>
+            <input type="datetime-local" id="startDate">
+
+            <label for="timezone">Display Timezone</label>
+            <select id="timezone">
+                <option value="local">Device Local Time</option>
+                <option value="UTC">UTC</option>
+            </select>
+
+            <label>Helper Availability</label>
+            <div class="time-inputs cooldown-inputs">
+                <input type="number" id="cooldownHours" placeholder="Hours" min="0" max="23" value="0">
+                <input type="number" id="cooldownMinutes" placeholder="Minutes" min="0" max="59" value="0">
+            </div>
+            <p class="helper-note">
+                Enter the remaining cooldown at the research start time.
+                Use 0 hours and 0 minutes if the Lab Apprentice is ready.
+            </p>
+
+            <button id="calculate">Calculate Research Time</button>
+            <button id="reset" class="reset-btn">Reset</button>
+            <p id="error" class="error"></p>
+        </section>
+
+        <section class="results">
+            <h2>Calculation Results</h2>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <span>Original Research Time</span>
+                    <h3 id="original">--</h3>
+                </div>
+                <div class="result-card highlight">
+                    <span>Time With Apprentice</span>
+                    <h3 id="actual">--</h3>
+                </div>
+                <div class="result-card">
+                    <span>Total Time Saved</span>
+                    <h3 id="saved">--</h3>
+                </div>
+                <div class="result-card">
+                    <span>Boosts Used</span>
+                    <h3 id="boosts">--</h3>
+                </div>
+            </div>
+
+            <!-- LIVE COOLDOWN -->
+            <section class="card feature-card">
+                <h2>⏱️ Live Apprentice Countdown</h2>
+                <p class="section-description">
+                    Time remaining until the next scheduled Lab Apprentice availability.
+                </p>
+                <div class="countdown-panel">
+                    <div id="cooldownStatus" class="countdown-status">Calculate to start countdown</div>
+                    <div id="cooldownTimer" class="countdown-timer">--:--:--</div>
+                    <p id="nextAvailable" class="countdown-date">Next availability: --</p>
+                </div>
+            </section>
+
+            <!-- COMPARISON -->
+            <section class="comparison card">
+                <h3>Research Time Comparison</h3>
+
+                <div class="bar-label">
+                    <span>Normal Research</span>
+                    <span id="normal-percent">100%</span>
+                </div>
+                <div class="progress">
+                    <div id="normal-bar" class="bar normal-bar"></div>
+                </div>
+
+                <div class="bar-label">
+                    <span>With Apprentice</span>
+                    <span id="apprentice-percent">0%</span>
+                </div>
+                <div class="progress">
+                    <div id="apprentice-bar" class="bar apprentice-bar"></div>
+                </div>
+            </section>
+
+            <!-- BOOST ANALYTICS -->
+            <section class="card analytics-card">
+                <h2>📊 Boost Efficiency Analytics</h2>
+                <p class="section-description">
+                    See how much additional research progress your Lab Apprentice provides.
+                </p>
+
+                <div class="analytics-grid">
+                    <div class="analytics-item">
+                        <span>Extra Research Progress</span>
+                        <h3 id="extraProgress">--</h3>
+                    </div>
+                    <div class="analytics-item">
+                        <span>Total Time Saved</span>
+                        <h3 id="analyticsSaved">--</h3>
+                    </div>
+                    <div class="analytics-item">
+                        <span>Average Saved Per Boost</span>
+                        <h3 id="averageSaved">--</h3>
+                    </div>
+                    <div class="analytics-item">
+                        <span>Boost Efficiency</span>
+                        <h3 id="efficiency">--</h3>
+                    </div>
+                </div>
+
+                <p class="helper-note">
+                    Efficiency compares actual extra research progress with the maximum
+                    possible extra progress from all boosts used.
+                </p>
+            </section>
+
+            <!-- VISUAL TIMELINE -->
+            <section class="card visual-timeline-card">
+                <h2>🗓️ Visual Research Timeline</h2>
+                <p class="section-description">
+                    Every boost, cooldown, normal research period and final completion.
+                </p>
+
+                <div class="timeline-legend">
+                    <span><i class="legend-dot normal-dot"></i> Normal research</span>
+                    <span><i class="legend-dot boost-dot"></i> Apprentice boost</span>
+                    <span><i class="legend-dot cooldown-dot"></i> Cooldown</span>
+                    <span><i class="legend-dot complete-dot"></i> Completion</span>
+                </div>
+
+                <div id="visualTimeline" class="visual-timeline">
+                    <p class="empty-message">Calculate to view your research timeline.</p>
+                </div>
+            </section>
+
+            <!-- BREAKDOWN -->
+            <section class="breakdown card">
+                <h2>⚡ Boost Breakdown</h2>
+                <div id="breakdown-list">
+                    <p>Enter research duration to see the breakdown.</p>
+                </div>
+            </section>
+
+            <!-- DETAILED TABLE -->
+            <section class="breakdown card">
+                <h2>📅 Detailed Boost Timeline</h2>
+
+                <div class="timeline-summary">
+                    <div>
+                        <span>Total Boosts</span>
+                        <h3 id="timelineBoosts">--</h3>
+                    </div>
+                    <div>
+                        <span>Total Research Reduced</span>
+                        <h3 id="totalReduced">--</h3>
+                    </div>
+                    <div>
+                        <span>Final Completion</span>
+                        <h3 id="completionDate">--</h3>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="boost-table">
+                        <thead>
+                            <tr>
+                                <th>Boost</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Extra Progress</th>
+                                <th>Research Remaining</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timelineBody">
+                            <tr><td colspan="5">Calculate to see timeline</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>Fan-made Clash of Clans calculator | Not affiliated with Supercell.</p>
+        <p>Assumes continuous research and automatic daily Lab Apprentice assignment.</p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #10111b;
+    color: #fff;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    color: #f5bb45;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p,
+.section-description {
+    color: #999bad;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card {
+    background: #1b1d2b;
+    border: 1px solid #303246;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.calculator h2,
+.results h2,
+.feature-card h2,
+.analytics-card h2,
+.visual-timeline-card h2,
+.breakdown h2 {
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+label {
+    display: block;
+    color: #c5c6d2;
+    font-size: 14px;
+    margin: 18px 0 10px;
+}
+
+.time-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.cooldown-inputs {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #383b51;
+    border-radius: 9px;
+    background: #121421;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    border-color: #a17aff;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #8056ed, #a16cff);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.reset-btn {
+    margin-top: 10px;
+    background: #303246;
+}
+
+.results {
+    margin-top: 30px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.result-card {
+    background: #1b1d2b;
+    border: 1px solid #303246;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.result-card span,
+.analytics-item span {
+    color: #999bad;
+    font-size: 12px;
+}
+
+.result-card h3 {
+    font-size: 21px;
+    margin-top: 12px;
+    color: #f4f4f8;
+    overflow-wrap: anywhere;
+}
+
+.result-card.highlight {
+    border-color: #9567ff;
+    background: #262039;
+}
+
+.result-card.highlight h3 {
+    color: #bb9aff;
+}
+
+.comparison h3 {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #c5c6d2;
+    margin-bottom: 9px;
+}
+
+.progress {
+    height: 12px;
+    background: #303246;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.normal-bar {
+    background: #777b91;
+}
+
+.apprentice-bar {
+    background: linear-gradient(90deg, #8056ed, #d1a5ff);
+}
+
+.helper-note {
+    color: #888ba2;
+    font-size: 12px;
+    margin-top: 9px;
+    line-height: 1.6;
+}
+
+/* Live countdown */
+
+.countdown-panel {
+    margin-top: 18px;
+    padding: 25px 15px;
+    text-align: center;
+    background: #121421;
+    border: 1px solid #38334e;
+    border-radius: 12px;
+}
+
+.countdown-status {
+    color: #c5c6d2;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.countdown-timer {
+    color: #bb9aff;
+    font-size: clamp(30px, 7vw, 44px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-date {
+    color: #888ba2;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* Analytics */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.analytics-item {
+    background: #121421;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #303246;
+}
+
+.analytics-item h3 {
+    color: #bb9aff;
+    font-size: 20px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Visual timeline */
+
+.timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0;
+    color: #c5c6d2;
+    font-size: 11px;
+}
+
+.timeline-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.normal-dot {
+    background: #777b91;
+}
+
+.boost-dot {
+    background: #a779ff;
+}
+
+.cooldown-dot {
+    background: #d99b48;
+}
+
+.complete-dot {
+    background: #55d99a;
+}
+
+.visual-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.timeline-event {
+    position: relative;
+    padding: 15px;
+    border-radius: 10px;
+    background: #121421;
+    border-left: 4px solid #777b91;
+}
+
+.timeline-event.boost-event {
+    border-left-color: #a779ff;
+}
+
+.timeline-event.cooldown-event {
+    border-left-color: #d99b48;
+}
+
+.timeline-event.complete-event {
+    border-left-color: #55d99a;
+}
+
+.event-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.event-title {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.event-duration {
+    color: #bb9aff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.event-time {
+    color: #999bad;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.event-detail {
+    color: #c5c6d2;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.timeline-track {
+    height: 8px;
+    background: #303246;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.timeline-track-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.normal-fill {
+    background: #777b91;
+}
+
+.boost-fill {
+    background: linear-gradient(90deg, #8056ed, #d1a5ff);
+}
+
+.cooldown-fill {
+    background: #d99b48;
+}
+
+.complete-fill {
+    background: #55d99a;
+}
+
+.empty-message {
+    color: #888ba2;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+/* Breakdown */
+
+#breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    background: #121421;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.breakdown-item span:first-child {
+    color: #c5c6d2;
+}
+
+.breakdown-item span:last-child {
+    color: #bb9aff;
+    font-weight: 600;
+    text-align: right;
+}
+
+.error {
+    color: #ff7474;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* Detailed timeline */
+
+.timeline-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.timeline-summary div {
+    background: #121421;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.timeline-summary span {
+    color: #999bad;
+    font-size: 11px;
+}
+
+.timeline-summary h3 {
+    color: #bb9aff;
+    font-size: 15px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.boost-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 12px;
+}
+
+.boost-table th {
+    text-align: left;
+    padding: 13px 10px;
+    color: #bb9aff;
+    background: #121421;
+}
+
+.boost-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #303246;
+    color: #d2d3df;
+}
+
+.boost-table tr:hover td {
+    background: #25243a;
+}
+
+.boost-table td:nth-child(4) {
+    color: #68e5a2;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    color: #777b91;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .result-card {
+        padding: 16px;
+    }
+
+    .result-card h3 {
+        font-size: 17px;
+    }
+
+    .time-inputs {
+        gap: 7px;
+    }
+
+    input {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .timeline-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style><script>const $ = id => document.getElementById(id);
+
+const daysInput = $("days");
+const hoursInput = $("hours");
+const minutesInput = $("minutes");
+const levelInput = $("level");
+const cooldownHours = $("cooldownHours");
+const cooldownMinutes = $("cooldownMinutes");
+
+const HOUR_MS = 60 * 60 * 1000;
+const WORKDAY_HOURS = 23;
+const EPSILON = 0.0000001;
+const STORAGE_KEY = "coc-calculator";
+
+let calculation = null;
+let countdownInterval = null;
+
+/* ---------- Safe storage helpers ---------- */
+
+function storageGet() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    } catch {
+        return null;
+    }
+}
+
+function storageSet(value) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    } catch {
+        // Storage unavailable; continue without persistence.
+    }
+}
+
+function storageClear() {
+    try {
+        localStorage.removeItem(STORAGE_KEY);
+    } catch {
+        // Storage unavailable; nothing to clear.
+    }
+}
+
+/* ---------- Formatting ---------- */
+
+function formatTime(value) {
+    let mins = Math.max(0, Math.round(value * 60));
+
+    const d = Math.floor(mins / 1440);
+    mins %= 1440;
+
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+
+    return [
+        d ? `${d}d` : "",
+        h ? `${h}h` : "",
+        m ? `${m}m` : ""
+    ].filter(Boolean).join(" ") || "0m";
+}
+
+function formatDate(date) {
+    const timezone = $("timezone").value;
+
+    return date.toLocaleString(undefined, {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        ...(timezone === "UTC" ? { timeZone: "UTC" } : {})
+    });
+}
+
+function parseStartDate(value) {
+    if (!value) return null;
+
+    // datetime-local has no timezone information.
+    // Interpret it as UTC only when UTC is selected.
+    if ($("timezone").value === "UTC") {
+        return new Date(`${value}:00Z`);
+    }
+
+    return new Date(value);
+}
+
+function addHours(date, hours) {
+    return new Date(date.getTime() + hours * HOUR_MS);
+}
+
+function makeSegment(type, title, startHours, duration, detail = "") {
+    return {
+        type,
+        title,
+        startHours,
+        endHours: startHours + duration,
+        duration,
+        detail
+    };
+}
+
+/* ---------- Model ---------- */
+
+function calculateModel() {
+    const days = Number(daysInput.value);
+    const hours = Number(hoursInput.value);
+    const minutes = Number(minutesInput.value);
+    const level = Number(levelInput.value);
+    const cdH = Number(cooldownHours.value);
+    const cdM = Number(cooldownMinutes.value);
+
+    const values = [days, hours, minutes, cdH, cdM];
+
+    if (
+        values.some(v => !Number.isInteger(v) || v < 0) ||
+        hours > 23 ||
+        minutes > 59 ||
+        cdH > 23 ||
+        cdM > 59
+    ) {
+        throw new Error("Enter valid time values.");
+    }
+
+    if (cdH * 60 + cdM > WORKDAY_HOURS * 60) {
+        throw new Error("Cooldown cannot exceed 23 hours.");
+    }
+
+    if (!Number.isInteger(level) || level < 1 || level > 12) {
+        throw new Error("Select a valid Lab Apprentice level.");
+    }
+
+    const original = days * 24 + hours + minutes / 60;
+
+    if (original <= 0) {
+        throw new Error("Enter a research duration greater than zero.");
+    }
+
+    const startDate = parseStartDate($("startDate").value);
+
+    if (!startDate || isNaN(startDate.getTime())) {
+        throw new Error("Please select a valid research start date and time.");
+    }
+
+    const initialWait = cdH + cdM / 60;
+
+    // During one hour of work:
+    // Normal research contributes 1 hour.
+    // Lab Apprentice adds 'level' extra hours.
+    const progressPerWorkingHour = level + 1;
+
+    let remaining = original;
+    let elapsed = 0;
+    let boostCount = 0;
+    let extraProgress = 0;
+
+    const boosts = [];
+    const segments = [];
+
+    // Initial normal research while the helper is unavailable.
+    const initialNormal = Math.min(remaining, initialWait);
+
+    if (initialNormal > EPSILON) {
+        segments.push(
+            makeSegment(
+                "normal",
+                "Initial normal research",
+                elapsed,
+                initialNormal,
+                "Research continues while the Lab Apprentice is on cooldown."
+            )
+        );
+
+        remaining -= initialNormal;
+        elapsed += initialNormal;
+    }
+
+    // The research may finish before the first helper availability.
+    if (remaining > EPSILON) {
+        let nextBoostStart = initialWait;
+
+        while (remaining > EPSILON) {
+            const boostStart = nextBoostStart;
+
+            boostCount++;
+
+            const researchProgress = Math.min(
+                remaining,
+                progressPerWorkingHour
+            );
+
+            const workingDuration = researchProgress / progressPerWorkingHour;
+            const boostEnd = boostStart + workingDuration;
+
+            const extra = Math.max(0, researchProgress - workingDuration);
+
+            segments.push(
+                makeSegment(
+                    "boost",
+                    `Lab Apprentice Boost ${boostCount}`,
+                    boostStart,
+                    workingDuration,
+                    `Level ${level}: ${formatTime(researchProgress)} research progress, including ${formatTime(extra)} extra progress.`
+                )
+            );
+
+            remaining -= researchProgress;
+            elapsed = boostEnd;
+            extraProgress += extra;
+
+            boosts.push({
+                number: boostCount,
+                startHours: boostStart,
+                endHours: boostEnd,
+                progress: researchProgress,
+                extra,
+                duration: workingDuration,
+                remaining: Math.max(0, remaining),
+                final: remaining <= EPSILON
+            });
+
+            if (remaining <= EPSILON) break;
+
+            // The next workday starts 23 hours after this assignment began.
+            const nextStart = boostStart + WORKDAY_HOURS;
+            const normalGap = nextStart - boostEnd;
+
+            // Normal research continues during the cooldown.
+            const normalProgress = Math.min(remaining, normalGap);
+
+            if (normalProgress > EPSILON) {
+                segments.push(
+                    makeSegment(
+                        "cooldown",
+                        `Cooldown after Boost ${boostCount}`,
+                        boostEnd,
+                        normalProgress,
+                        "The Lab Apprentice is unavailable. Normal research continues."
+                    )
+                );
+
+                remaining -= normalProgress;
+                elapsed = boostEnd + normalProgress;
+            }
+
+            if (remaining <= EPSILON) break;
+
+            nextBoostStart = nextStart;
+        }
+    }
+
+    const completionDate = addHours(startDate, elapsed);
+    const saved = Math.max(0, original - elapsed);
+    const theoreticalExtra = boostCount * level;
+    const efficiency = theoreticalExtra > 0
+        ? (extraProgress / theoreticalExtra) * 100
+        : 0;
+
+    return {
+        original,
+        elapsed,
+        saved,
+        level,
+        initialWait,
+        boostCount,
+        extraProgress,
+        averageSaved: boostCount ? extraProgress / boostCount : 0,
+        efficiency,
+        theoreticalExtra,
+        startDate,
+        completionDate,
+        boosts,
+        segments
+    };
+}
+
+/* ---------- Rendering ---------- */
+
+function renderResults(data) {
+    $("original").textContent = formatTime(data.original);
+    $("actual").textContent = formatTime(data.elapsed);
+    $("saved").textContent = formatTime(data.saved);
+    $("boosts").textContent = data.boostCount;
+
+    const percentage = Math.min(100, data.elapsed / data.original * 100);
+
+    $("normal-bar").style.width = "100%";
+    $("apprentice-bar").style.width = percentage + "%";
+    $("normal-percent").textContent = "100%";
+    $("apprentice-percent").textContent = percentage.toFixed(1) + "%";
+
+    $("extraProgress").textContent = formatTime(data.extraProgress);
+    $("analyticsSaved").textContent = formatTime(data.saved);
+    $("averageSaved").textContent = formatTime(data.averageSaved);
+    $("efficiency").textContent = data.efficiency.toFixed(1) + "%";
+
+    $("timelineBoosts").textContent = data.boostCount;
+    $("totalReduced").textContent = formatTime(data.saved);
+    $("completionDate").textContent = formatDate(data.completionDate);
+
+    renderBoostTable(data);
+    renderBreakdown(data);
+    renderVisualTimeline(data);
+    updateCountdown();
+}
+
+function renderBoostTable(data) {
+    const tbody = $("timelineBody");
+    tbody.innerHTML = "";
+
+    if (!data.boosts.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.textContent = "Research completed before the first boost was available.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+    }
+
+    data.boosts.forEach(boost => {
+        const tr = document.createElement("tr");
+
+        const start = addHours(data.startDate, boost.startHours);
+        const end = addHours(data.startDate, boost.endHours);
+
+        const values = [
+            `Boost ${boost.number}`,
+            formatDate(start),
+            formatDate(end),
+            formatTime(boost.extra),
+            formatTime(boost.remaining)
+        ];
+
+        values.forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    });
+}
+
+function renderBreakdown(data) {
+    const list = $("breakdown-list");
+    list.innerHTML = "";
+
+    if (data.initialWait > 0) {
+        addRow(
+            list,
+            "Initial normal research during cooldown",
+            formatTime(Math.min(data.initialWait, data.original))
+        );
+    }
+
+    if (!data.boosts.length) {
+        addRow(list, "Lab Apprentice", "Not required");
+    }
+
+    data.boosts.forEach(boost => {
+        addRow(
+            list,
+            `Boost ${boost.number} — total progress`,
+            formatTime(boost.progress)
+        );
+
+        addRow(
+            list,
+            `Boost ${boost.number} — extra progress`,
+            formatTime(boost.extra)
+        );
+    });
+
+    addRow(list, "Total extra research progress", formatTime(data.extraProgress));
+    addRow(list, "Total time saved", formatTime(data.saved));
+}
+
+function addRow(parent, label, value) {
+    const div = document.createElement("div");
+    div.className = "breakdown-item";
+
+    const left = document.createElement("span");
+    left.textContent = label;
+
+    const right = document.createElement("span");
+    right.textContent = value;
+
+    div.append(left, right);
+    parent.appendChild(div);
+}
+
+function renderVisualTimeline(data) {
+    const container = $("visualTimeline");
+    container.innerHTML = "";
+
+    const total = data.elapsed || 1;
+
+    const events = [...data.segments];
+
+    events.push({
+        type: "complete",
+        title: "Research Completed",
+        startHours: data.elapsed,
+        endHours: data.elapsed,
+        duration: 0,
+        detail: `Final completion: ${formatDate(data.completionDate)}`
+    });
+
+    events.forEach(event => {
+        const wrapper = document.createElement("div");
+        wrapper.className = `timeline-event ${event.type}-event`;
+
+        const top = document.createElement("div");
+        top.className = "event-top";
+
+        const title = document.createElement("span");
+        title.className = "event-title";
+        title.textContent = event.title;
+
+        const duration = document.createElement("span");
+        duration.className = "event-duration";
+        duration.textContent = event.type === "complete"
+            ? "DONE"
+            : formatTime(event.duration);
+
+        top.append(title, duration);
+
+        const time = document.createElement("div");
+        time.className = "event-time";
+
+        const start = addHours(data.startDate, event.startHours);
+        const end = addHours(data.startDate, event.endHours);
+
+        time.textContent = event.type === "complete"
+            ? formatDate(end)
+            : `${formatDate(start)} → ${formatDate(end)}`;
+
+        wrapper.append(top, time);
+
+        if (event.detail) {
+            const detail = document.createElement("p");
+            detail.className = "event-detail";
+            detail.textContent = event.detail;
+            wrapper.appendChild(detail);
+        }
+
+        if (event.type !== "complete") {
+            const track = document.createElement("div");
+            track.className = "timeline-track";
+
+            const fill = document.createElement("div");
+            fill.className = `timeline-track-fill ${event.type}-fill`;
+
+            fill.style.width = Math.max(
+                1,
+                (event.duration / total) * 100
+            ) + "%";
+
+            track.appendChild(fill);
+            wrapper.appendChild(track);
+        }
+
+        container.appendChild(wrapper);
+    });
+}
+
+/* ---------- Countdown ---------- */
+
+function updateCountdown() {
+    if (!calculation) return;
+
+    const now = Date.now();
+    const data = calculation;
+
+    const futureBoost = data.boosts.find(boost => {
+        const boostStart = addHours(data.startDate, boost.startHours).getTime();
+        return boostStart > now;
+    });
+
+    // If the research is already complete, no more boosts are needed.
+    if (now >= data.completionDate.getTime()) {
+        $("cooldownStatus").textContent = "Research completed";
+        $("cooldownTimer").textContent = "COMPLETE";
+        $("nextAvailable").textContent =
+            `Completed: ${formatDate(data.completionDate)}`;
+        return;
+    }
+
+    if (!data.boosts.length) {
+        const firstAvailable = addHours(data.startDate, data.initialWait);
+
+        if (now < firstAvailable.getTime()) {
+            showCountdown(firstAvailable, "Waiting for first Lab Apprentice availability");
+        } else {
+            $("cooldownStatus").textContent =
+                "No boost required — research finishes before another assignment.";
+            $("cooldownTimer").textContent = "NOT NEEDED";
+            $("nextAvailable").textContent =
+                `Research completes: ${formatDate(data.completionDate)}`;
+        }
+
+        return;
+    }
+
+    if (futureBoost) {
+        const target = addHours(data.startDate, futureBoost.startHours);
+
+        if (now < target.getTime()) {
+            showCountdown(target, "Time until next Lab Apprentice availability");
+            return;
+        }
+    }
+
+    // The helper may be available now, but no future boost is scheduled.
+    // This can occur after the last required boost.
+    const lastBoost = data.boosts[data.boosts.length - 1];
+    const nextAvailability = addHours(data.startDate, lastBoost.startHours + WORKDAY_HOURS);
+
+    if (now < nextAvailability.getTime() && now >= data.completionDate.getTime()) {
+        $("cooldownStatus").textContent = "Research completed";
+        $("cooldownTimer").textContent = "COMPLETE";
+        $("nextAvailable").textContent =
+            `Completed: ${formatDate(data.completionDate)}`;
+        return;
+    }
+
+    if (now < nextAvailability.getTime()) {
+        showCountdown(nextAvailability, "Time until next Lab Apprentice workday");
+        return;
+    }
+
+    $("cooldownStatus").textContent =
+        "No further boost scheduled for this research.";
+    $("cooldownTimer").textContent = "AVAILABLE";
+    $("nextAvailable").textContent =
+        "The Lab Apprentice is available, but this research needs no more boosts.";
+}
+
+function showCountdown(targetDate, label) {
+    const difference = Math.max(0, targetDate.getTime() - Date.now());
+
+    const totalSeconds = Math.floor(difference / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    const clock = [
+        String(hours).padStart(2, "0"),
+        String(minutes).padStart(2, "0"),
+        String(seconds).padStart(2, "0")
+    ].join(":");
+
+    $("cooldownStatus").textContent = label;
+    $("cooldownTimer").textContent = days > 0
+        ? `${days}d ${clock}`
+        : clock;
+
+    $("nextAvailable").textContent =
+        `Next availability: ${formatDate(targetDate)}`;
+}
+
+/* ---------- Persistence ---------- */
+
+function saveInputs() {
+    storageSet({
+        days: daysInput.value,
+        hours: hoursInput.value,
+        minutes: minutesInput.value,
+        level: levelInput.value,
+        cdH: cooldownHours.value,
+        cdM: cooldownMinutes.value,
+        start: $("startDate").value,
+        timezone: $("timezone").value
+    });
+}
+
+/* ---------- Main actions ---------- */
+
+function calculateResearch() {
+    $("error").textContent = "";
+
+    try {
+        calculation = calculateModel();
+        renderResults(calculation);
+        saveInputs();
+
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+        }
+
+        countdownInterval = setInterval(updateCountdown, 1000);
+    } catch (error) {
+        $("error").textContent = error.message;
+        calculation = null;
+
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+        }
+
+        $("cooldownStatus").textContent = "Unable to calculate";
+        $("cooldownTimer").textContent = "--:--:--";
+        $("nextAvailable").textContent = "Next availability: --";
+    }
+}
+
+// Automatic recalculation when inputs change.
+[
+    daysInput,
+    hoursInput,
+    minutesInput,
+    levelInput,
+    cooldownHours,
+    cooldownMinutes,
+    $("startDate"),
+    $("timezone")
+].forEach(input => {
+    input.addEventListener("input", calculateResearch);
+    input.addEventListener("change", calculateResearch);
+});
+
+$("calculate").addEventListener("click", calculateResearch);
+
+// Reset everything.
+$("reset").addEventListener("click", () => {
+    daysInput.value = 0;
+    hoursInput.value = 0;
+    minutesInput.value = 0;
+    levelInput.value = 12;
+    cooldownHours.value = 0;
+    cooldownMinutes.value = 0;
+
+    $("startDate").value = "";
+    $("timezone").value = "local";
+
+    storageClear();
+
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+    }
+
+    calculation = null;
+
+    [
+        "original", "actual", "saved", "boosts",
+        "extraProgress", "analyticsSaved", "averageSaved", "efficiency",
+        "timelineBoosts", "totalReduced", "completionDate"
+    ].forEach(id => $(id).textContent = "--");
+
+    $("normal-bar").style.width = "0%";
+    $("apprentice-bar").style.width = "0%";
+    $("normal-percent").textContent = "100%";
+    $("apprentice-percent").textContent = "0%";
+
+    $("cooldownStatus").textContent = "Calculate to start countdown";
+    $("cooldownTimer").textContent = "--:--:--";
+    $("nextAvailable").textContent = "Next availability: --";
+
+    $("visualTimeline").innerHTML =
+        '<p class="empty-message">Calculate to view your research timeline.</p>';
+
+    $("timelineBody").innerHTML =
+        '<tr><td colspan="5">Calculate to see timeline</td></tr>';
+
+    $("breakdown-list").innerHTML =
+        "<p>Enter research duration to see the breakdown.</p>";
+
+    $("error").textContent = "";
+});
+
+// Restore saved inputs (safe even if storage is blocked).
+window.addEventListener("DOMContentLoaded", () => {
+    const saved = storageGet();
+
+    if (!saved) return;
+
+    daysInput.value = saved.days ?? 0;
+    hoursInput.value = saved.hours ?? 0;
+    minutesInput.value = saved.minutes ?? 0;
+    levelInput.value = saved.level ?? 12;
+    cooldownHours.value = saved.cdH ?? 0;
+    cooldownMinutes.value = saved.cdM ?? 0;
+    $("startDate").value = saved.start ?? "";
+    $("timezone").value = saved.timezone ?? "local";
+
+    if (saved.start) {
+        calculateResearch();
+    }
+});
+</script>
