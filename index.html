@@ -1,236 +1,10 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoC Lab Apprentice Calculator</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="container">
-
-    <header>
-        <div class="logo">⚔️ CLASH OF CLANS</div>
-        <h1>Lab Apprentice Calculator</h1>
-        <p>Calculate research time savings and track every boost</p>
-    </header>
-
-    <main>
-        <section class="calculator card">
-            <h2>Research Details</h2>
-
-            <label>Research Duration</label>
-            <div class="time-inputs">
-                <input type="number" id="days" placeholder="Days" min="0" value="0">
-                <input type="number" id="hours" placeholder="Hours" min="0" max="23" value="0">
-                <input type="number" id="minutes" placeholder="Minutes" min="0" max="59" value="0">
-            </div>
-
-            <label for="level">Lab Apprentice Level</label>
-            <select id="level">
-                <option value="1">Level 1 (+1 hour)</option>
-                <option value="2">Level 2 (+2 hours)</option>
-                <option value="3">Level 3 (+3 hours)</option>
-                <option value="4">Level 4 (+4 hours)</option>
-                <option value="5">Level 5 (+5 hours)</option>
-                <option value="6">Level 6 (+6 hours)</option>
-                <option value="7">Level 7 (+7 hours)</option>
-                <option value="8">Level 8 (+8 hours)</option>
-                <option value="9">Level 9 (+9 hours)</option>
-                <option value="10">Level 10 (+10 hours)</option>
-                <option value="11">Level 11 (+11 hours)</option>
-                <option value="12" selected>Level 12 (+12 hours)</option>
-            </select>
-
-            <label for="startDate">Research Start Date & Time</label>
-            <input type="datetime-local" id="startDate">
-
-            <label for="timezone">Display Timezone</label>
-            <select id="timezone">
-                <option value="local">Device Local Time</option>
-                <option value="UTC">UTC</option>
-            </select>
-
-            <label>Helper Availability</label>
-            <div class="time-inputs cooldown-inputs">
-                <input type="number" id="cooldownHours" placeholder="Hours" min="0" max="23" value="0">
-                <input type="number" id="cooldownMinutes" placeholder="Minutes" min="0" max="59" value="0">
-            </div>
-            <p class="helper-note">
-                Enter the remaining cooldown at the research start time.
-                Use 0 hours and 0 minutes if the Lab Apprentice is ready.
-            </p>
-
-            <button id="calculate">Calculate Research Time</button>
-            <button id="reset" class="reset-btn">Reset</button>
-            <p id="error" class="error"></p>
-        </section>
-
-        <section class="results">
-            <h2>Calculation Results</h2>
-
-            <div class="result-grid">
-                <div class="result-card">
-                    <span>Original Research Time</span>
-                    <h3 id="original">--</h3>
-                </div>
-                <div class="result-card highlight">
-                    <span>Time With Apprentice</span>
-                    <h3 id="actual">--</h3>
-                </div>
-                <div class="result-card">
-                    <span>Total Time Saved</span>
-                    <h3 id="saved">--</h3>
-                </div>
-                <div class="result-card">
-                    <span>Boosts Used</span>
-                    <h3 id="boosts">--</h3>
-                </div>
-            </div>
-
-            <!-- LIVE COOLDOWN -->
-            <section class="card feature-card">
-                <h2>⏱️ Live Apprentice Countdown</h2>
-                <p class="section-description">
-                    Time remaining until the next scheduled Lab Apprentice availability.
-                </p>
-                <div class="countdown-panel">
-                    <div id="cooldownStatus" class="countdown-status">Calculate to start countdown</div>
-                    <div id="cooldownTimer" class="countdown-timer">--:--:--</div>
-                    <p id="nextAvailable" class="countdown-date">Next availability: --</p>
-                </div>
-            </section>
-
-            <!-- COMPARISON -->
-            <section class="comparison card">
-                <h3>Research Time Comparison</h3>
-
-                <div class="bar-label">
-                    <span>Normal Research</span>
-                    <span id="normal-percent">100%</span>
-                </div>
-                <div class="progress">
-                    <div id="normal-bar" class="bar normal-bar"></div>
-                </div>
-
-                <div class="bar-label">
-                    <span>With Apprentice</span>
-                    <span id="apprentice-percent">0%</span>
-                </div>
-                <div class="progress">
-                    <div id="apprentice-bar" class="bar apprentice-bar"></div>
-                </div>
-            </section>
-
-            <!-- BOOST ANALYTICS -->
-            <section class="card analytics-card">
-                <h2>📊 Boost Efficiency Analytics</h2>
-                <p class="section-description">
-                    See how much additional research progress your Lab Apprentice provides.
-                </p>
-
-                <div class="analytics-grid">
-                    <div class="analytics-item">
-                        <span>Extra Research Progress</span>
-                        <h3 id="extraProgress">--</h3>
-                    </div>
-                    <div class="analytics-item">
-                        <span>Total Time Saved</span>
-                        <h3 id="analyticsSaved">--</h3>
-                    </div>
-                    <div class="analytics-item">
-                        <span>Average Saved Per Boost</span>
-                        <h3 id="averageSaved">--</h3>
-                    </div>
-                    <div class="analytics-item">
-                        <span>Boost Efficiency</span>
-                        <h3 id="efficiency">--</h3>
-                    </div>
-                </div>
-
-                <p class="helper-note">
-                    Efficiency compares actual extra research progress with the maximum
-                    possible extra progress from all boosts used.
-                </p>
-            </section>
-
-            <!-- VISUAL TIMELINE -->
-            <section class="card visual-timeline-card">
-                <h2>🗓️ Visual Research Timeline</h2>
-                <p class="section-description">
-                    Every boost, cooldown, normal research period and final completion.
-                </p>
-
-                <div class="timeline-legend">
-                    <span><i class="legend-dot normal-dot"></i> Normal research</span>
-                    <span><i class="legend-dot boost-dot"></i> Apprentice boost</span>
-                    <span><i class="legend-dot cooldown-dot"></i> Cooldown</span>
-                    <span><i class="legend-dot complete-dot"></i> Completion</span>
-                </div>
-
-                <div id="visualTimeline" class="visual-timeline">
-                    <p class="empty-message">Calculate to view your research timeline.</p>
-                </div>
-            </section>
-
-            <!-- BREAKDOWN -->
-            <section class="breakdown card">
-                <h2>⚡ Boost Breakdown</h2>
-                <div id="breakdown-list">
-                    <p>Enter research duration to see the breakdown.</p>
-                </div>
-            </section>
-
-            <!-- DETAILED TABLE -->
-            <section class="breakdown card">
-                <h2>📅 Detailed Boost Timeline</h2>
-
-                <div class="timeline-summary">
-                    <div>
-                        <span>Total Boosts</span>
-                        <h3 id="timelineBoosts">--</h3>
-                    </div>
-                    <div>
-                        <span>Total Research Reduced</span>
-                        <h3 id="totalReduced">--</h3>
-                    </div>
-                    <div>
-                        <span>Final Completion</span>
-                        <h3 id="completionDate">--</h3>
-                    </div>
-                </div>
-
-                <div class="table-container">
-                    <table class="boost-table">
-                        <thead>
-                            <tr>
-                                <th>Boost</th>
-                                <th>Start Time</th>
-                                <th>End Time</th>
-                                <th>Extra Progress</th>
-                                <th>Research Remaining</th>
-                            </tr>
-                        </thead>
-                        <tbody id="timelineBody">
-                            <tr><td colspan="5">Calculate to see timeline</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </section>
-    </main>
-
-    <footer>
-        <p>Fan-made Clash of Clans calculator | Not affiliated with Supercell.</p>
-        <p>Assumes continuous research and automatic daily Lab Apprentice assignment.</p>
-    </footer>
-</div>
-
-<script src="script.js"></script>
-</body>
-</html>
-<style>
+    <title>CoC Lab &amp; Builder's Apprentice Calculator</title>
+    <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
@@ -240,7 +14,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     background: #10111b;
     color: #fff;
     min-height: 100vh;
@@ -254,7 +28,7 @@ body {
 
 header {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .logo {
@@ -274,6 +48,44 @@ header p,
     color: #999bad;
     font-size: 13px;
     line-height: 1.6;
+}
+
+/* Tabs */
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    margin-top: 0;
+    padding: 15px 10px;
+    background: #1b1d2b;
+    border: 1px solid #303246;
+    color: #c5c6d2;
+    font-size: 14px;
+}
+
+.tab-btn:hover {
+    transform: none;
+    filter: brightness(1.2);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #8056ed, #a16cff);
+    border-color: #a17aff;
+    color: #fff;
+}
+
+.tab-btn:focus-visible {
+    outline: 2px solid #f5bb45;
+    outline-offset: 2px;
+}
+
+.tab-panel[hidden] {
+    display: none;
 }
 
 .card {
@@ -326,6 +138,11 @@ select {
 input:focus,
 select:focus {
     border-color: #a17aff;
+}
+
+input.invalid,
+select.invalid {
+    border-color: #ff7474;
 }
 
 button {
@@ -400,6 +217,7 @@ button:hover {
 .bar-label {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     font-size: 13px;
     color: #c5c6d2;
     margin-bottom: 9px;
@@ -624,7 +442,7 @@ button:hover {
 
 /* Breakdown */
 
-#breakdown-list {
+.breakdown-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -654,6 +472,8 @@ button:hover {
     color: #ff7474;
     margin-top: 12px;
     font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-line;
 }
 
 /* Detailed timeline */
@@ -750,6 +570,15 @@ footer {
         font-size: 12px;
     }
 
+    select {
+        font-size: 13px;
+    }
+
+    .tab-btn {
+        font-size: 13px;
+        padding: 14px 6px;
+    }
+
     .timeline-summary {
         grid-template-columns: 1fr;
     }
@@ -763,59 +592,162 @@ footer {
         flex-direction: column;
     }
 }
-</style><script>const $ = id => document.getElementById(id);
+    </style>
+</head>
+<body>
+<div class="container">
 
-const daysInput = $("days");
-const hoursInput = $("hours");
-const minutesInput = $("minutes");
-const levelInput = $("level");
-const cooldownHours = $("cooldownHours");
-const cooldownMinutes = $("cooldownMinutes");
+    <header>
+        <div class="logo">⚔️ CLASH OF CLANS</div>
+        <h1>Lab &amp; Builder's Apprentice Calculator</h1>
+        <p>Calculate time savings and track every boost for both helpers</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Apprentice calculators">
+        <button type="button" id="tab-lab" class="tab-btn active" role="tab"
+                aria-selected="true" aria-controls="panel-lab">🧪 Lab Apprentice</button>
+        <button type="button" id="tab-builder" class="tab-btn" role="tab"
+                aria-selected="false" aria-controls="panel-builder">🔨 Builder's Apprentice</button>
+    </nav>
+
+    <main>
+        <div id="panel-lab" class="tab-panel" role="tabpanel" aria-labelledby="tab-lab"></div>
+        <div id="panel-builder" class="tab-panel" role="tabpanel" aria-labelledby="tab-builder" hidden></div>
+    </main>
+
+    <footer>
+        <p>Fan-made Clash of Clans calculator | Not affiliated with Supercell.</p>
+        <p>Assumes continuous research or upgrades and automatic assignment whenever a helper becomes available.</p>
+        <p>Both helpers use the same 23-hour workday cooldown, but each tab tracks its own assignment independently.</p>
+    </footer>
+</div>
+
+<script>
+"use strict";
+
+/* ====================================================================
+   Constants
+   ==================================================================== */
 
 const HOUR_MS = 60 * 60 * 1000;
 const WORKDAY_HOURS = 23;
+const WORKDAY_MS = WORKDAY_HOURS * HOUR_MS;
 const EPSILON = 0.0000001;
-const STORAGE_KEY = "coc-calculator";
+const MAX_DAYS = 365;
+const MAX_BOOSTS = 5000;
 
-let calculation = null;
-let countdownInterval = null;
+/* ====================================================================
+   Per-helper configuration (wording and level range)
+   ==================================================================== */
 
-/* ---------- Safe storage helpers ---------- */
-
-function storageGet() {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    } catch {
-        return null;
+const CONFIGS = {
+    lab: {
+        key: "lab",
+        helper: "Lab Apprentice",
+        maxLevel: 12,
+        noun: "research",
+        formTitle: "Research Details",
+        durationLabel: "Research Duration",
+        levelLabel: "Lab Apprentice Level",
+        startLabel: "Research Start Date & Time",
+        cooldownLabel: "Helper Availability (Shared Workday Cooldown)",
+        cooldownNote:
+            "Enter the remaining shared workday cooldown at the research start time. " +
+            "Use 0 hours and 0 minutes if the Lab Apprentice is ready. " +
+            "Assigning the Builder's Apprentice does not reset this timer.",
+        calcLabel: "Calculate Research Time",
+        originalLabel: "Original Research Time",
+        actualLabel: "Time With Apprentice",
+        countdownDesc:
+            "Time remaining until the next scheduled Lab Apprentice availability.",
+        comparisonTitle: "Research Time Comparison",
+        normalLabel: "Normal Research",
+        helperLabel: "With Apprentice",
+        analyticsDesc:
+            "See how much additional research progress your Lab Apprentice provides.",
+        extraLabel: "Extra Research Progress",
+        efficiencyNote:
+            "Efficiency compares actual extra research progress with the maximum " +
+            "possible extra progress from all boosts used.",
+        timelineTitle: "Visual Research Timeline",
+        timelineDesc:
+            "Every boost, cooldown, normal research period and final completion.",
+        normalLegend: "Normal research",
+        initialSegment: "Initial normal research",
+        initialDetail: "Research continues while the Lab Apprentice is on cooldown.",
+        cooldownDetail: "The Lab Apprentice is unavailable. Normal research continues.",
+        boostTitle: "Lab Apprentice Boost",
+        progressWord: "research progress",
+        completeTitle: "Research Completed",
+        completeWord: "Research",
+        emptyTimeline: "Calculate to view your research timeline.",
+        emptyBreakdown: "Enter research duration to see the breakdown.",
+        noBoostTable: "Research completed before the first boost was available.",
+        remainingHeader: "Research Remaining",
+        totalReducedLabel: "Total Research Reduced",
+        initialBreakdown: "Initial normal research during cooldown"
+    },
+    builder: {
+        key: "builder",
+        helper: "Builder's Apprentice",
+        maxLevel: 8,
+        noun: "upgrade",
+        formTitle: "Building Upgrade Details",
+        durationLabel: "Building Upgrade Duration",
+        levelLabel: "Builder's Apprentice Level",
+        startLabel: "Upgrade Start Date & Time",
+        cooldownLabel: "Helper Availability (Shared Workday Cooldown)",
+        cooldownNote:
+            "Enter the remaining shared workday cooldown at the upgrade start time. " +
+            "Use 0 hours and 0 minutes if the Builder's Apprentice is ready. " +
+            "Assigning the Lab Apprentice does not reset this timer.",
+        calcLabel: "Calculate Upgrade Time",
+        originalLabel: "Original Upgrade Time",
+        actualLabel: "Reduced Upgrade Time",
+        countdownDesc:
+            "Time remaining until the next scheduled Builder's Apprentice availability.",
+        comparisonTitle: "Upgrade Time Comparison",
+        normalLabel: "Normal Upgrade",
+        helperLabel: "With Apprentice",
+        analyticsDesc:
+            "See how much additional upgrade progress your Builder's Apprentice provides.",
+        extraLabel: "Extra Upgrade Progress",
+        efficiencyNote:
+            "Efficiency compares actual extra upgrade progress with the maximum " +
+            "possible extra progress from all boosts used.",
+        timelineTitle: "Visual Upgrade Timeline",
+        timelineDesc:
+            "Every boost, cooldown, normal upgrade period and final completion.",
+        normalLegend: "Normal upgrade",
+        initialSegment: "Initial normal upgrade progress",
+        initialDetail: "The upgrade continues while the Builder's Apprentice is on cooldown.",
+        cooldownDetail: "The Builder's Apprentice is unavailable. Normal upgrade progress continues.",
+        boostTitle: "Builder's Apprentice Boost",
+        progressWord: "upgrade progress",
+        completeTitle: "Upgrade Completed",
+        completeWord: "Upgrade",
+        emptyTimeline: "Calculate to view your upgrade timeline.",
+        emptyBreakdown: "Enter upgrade duration to see the breakdown.",
+        noBoostTable: "Upgrade completed before the first boost was available.",
+        remainingHeader: "Upgrade Remaining",
+        totalReducedLabel: "Total Upgrade Reduced",
+        initialBreakdown: "Initial normal upgrade progress during cooldown"
     }
-}
+};
 
-function storageSet(value) {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-    } catch {
-        // Storage unavailable; continue without persistence.
-    }
-}
-
-function storageClear() {
-    try {
-        localStorage.removeItem(STORAGE_KEY);
-    } catch {
-        // Storage unavailable; nothing to clear.
-    }
-}
-
-/* ---------- Formatting ---------- */
+/* ====================================================================
+   Formatting helpers (pure)
+   ==================================================================== */
 
 function formatTime(value) {
-    let mins = Math.max(0, Math.round(value * 60));
+    const mins = Math.max(0, Math.round(value * 60));
+
+    if (mins === 0 && value > EPSILON) return "<1m";
 
     const d = Math.floor(mins / 1440);
-    mins %= 1440;
-
-    const h = Math.floor(mins / 60);
-    const m = mins % 60;
+    const rest = mins % 1440;
+    const h = Math.floor(rest / 60);
+    const m = rest % 60;
 
     return [
         d ? `${d}d` : "",
@@ -824,25 +756,40 @@ function formatTime(value) {
     ].filter(Boolean).join(" ") || "0m";
 }
 
-function formatDate(date) {
-    const timezone = $("timezone").value;
-
-    return date.toLocaleString(undefined, {
+function formatDate(date, timezone) {
+    const options = {
         day: "2-digit",
         month: "short",
         year: "numeric",
         hour: "2-digit",
-        minute: "2-digit",
-        ...(timezone === "UTC" ? { timeZone: "UTC" } : {})
-    });
+        minute: "2-digit"
+    };
+
+    if (timezone === "UTC") options.timeZone = "UTC";
+
+    return date.toLocaleString(undefined, options);
 }
 
-function parseStartDate(value) {
+function pad2(n) {
+    return String(n).padStart(2, "0");
+}
+
+// Converts a Date to the "YYYY-MM-DDTHH:MM" format of datetime-local inputs.
+function toInputValue(date, timezone) {
+    if (timezone === "UTC") {
+        return `${date.getUTCFullYear()}-${pad2(date.getUTCMonth() + 1)}-${pad2(date.getUTCDate())}` +
+               `T${pad2(date.getUTCHours())}:${pad2(date.getUTCMinutes())}`;
+    }
+
+    return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}` +
+           `T${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+}
+
+// datetime-local carries no timezone: interpret it as UTC only when UTC is selected.
+function parseStartDate(value, timezone) {
     if (!value) return null;
 
-    // datetime-local has no timezone information.
-    // Interpret it as UTC only when UTC is selected.
-    if ($("timezone").value === "UTC") {
+    if (timezone === "UTC") {
         return new Date(`${value}:00Z`);
     }
 
@@ -853,64 +800,27 @@ function addHours(date, hours) {
     return new Date(date.getTime() + hours * HOUR_MS);
 }
 
-function makeSegment(type, title, startHours, duration, detail = "") {
+function makeSegment(type, title, startHours, duration, detail) {
     return {
         type,
         title,
         startHours,
         endHours: startHours + duration,
         duration,
-        detail
+        detail: detail || ""
     };
 }
 
-/* ---------- Model ---------- */
+/* ====================================================================
+   Core model (pure, no DOM access)
 
-function calculateModel() {
-    const days = Number(daysInput.value);
-    const hours = Number(hoursInput.value);
-    const minutes = Number(minutesInput.value);
-    const level = Number(levelInput.value);
-    const cdH = Number(cooldownHours.value);
-    const cdM = Number(cooldownMinutes.value);
+   During one working hour the helper assignment gives:
+     1 hour of normal progress + `level` extra hours = level + 1 hours.
+   The helper becomes available again 23 hours after an assignment
+   starts. Normal progress continues during every cooldown.
+   ==================================================================== */
 
-    const values = [days, hours, minutes, cdH, cdM];
-
-    if (
-        values.some(v => !Number.isInteger(v) || v < 0) ||
-        hours > 23 ||
-        minutes > 59 ||
-        cdH > 23 ||
-        cdM > 59
-    ) {
-        throw new Error("Enter valid time values.");
-    }
-
-    if (cdH * 60 + cdM > WORKDAY_HOURS * 60) {
-        throw new Error("Cooldown cannot exceed 23 hours.");
-    }
-
-    if (!Number.isInteger(level) || level < 1 || level > 12) {
-        throw new Error("Select a valid Lab Apprentice level.");
-    }
-
-    const original = days * 24 + hours + minutes / 60;
-
-    if (original <= 0) {
-        throw new Error("Enter a research duration greater than zero.");
-    }
-
-    const startDate = parseStartDate($("startDate").value);
-
-    if (!startDate || isNaN(startDate.getTime())) {
-        throw new Error("Please select a valid research start date and time.");
-    }
-
-    const initialWait = cdH + cdM / 60;
-
-    // During one hour of work:
-    // Normal research contributes 1 hour.
-    // Lab Apprentice adds 'level' extra hours.
+function computeSchedule(original, level, initialWait, cfg) {
     const progressPerWorkingHour = level + 1;
 
     let remaining = original;
@@ -921,54 +831,46 @@ function calculateModel() {
     const boosts = [];
     const segments = [];
 
-    // Initial normal research while the helper is unavailable.
+    // Normal progress while the helper is still on its initial cooldown.
     const initialNormal = Math.min(remaining, initialWait);
 
     if (initialNormal > EPSILON) {
         segments.push(
-            makeSegment(
-                "normal",
-                "Initial normal research",
-                elapsed,
-                initialNormal,
-                "Research continues while the Lab Apprentice is on cooldown."
-            )
+            makeSegment("normal", cfg.initialSegment, elapsed, initialNormal, cfg.initialDetail)
         );
 
         remaining -= initialNormal;
         elapsed += initialNormal;
     }
 
-    // The research may finish before the first helper availability.
+    // The job may finish before the first helper availability.
     if (remaining > EPSILON) {
         let nextBoostStart = initialWait;
 
         while (remaining > EPSILON) {
-            const boostStart = nextBoostStart;
+            if (boostCount >= MAX_BOOSTS) {
+                throw new Error("This duration needs too many boosts to calculate. Enter a shorter duration.");
+            }
 
+            const boostStart = nextBoostStart;
             boostCount++;
 
-            const researchProgress = Math.min(
-                remaining,
-                progressPerWorkingHour
-            );
-
-            const workingDuration = researchProgress / progressPerWorkingHour;
+            const progress = Math.min(remaining, progressPerWorkingHour);
+            const workingDuration = progress / progressPerWorkingHour;
             const boostEnd = boostStart + workingDuration;
-
-            const extra = Math.max(0, researchProgress - workingDuration);
+            const extra = Math.max(0, progress - workingDuration);
 
             segments.push(
                 makeSegment(
                     "boost",
-                    `Lab Apprentice Boost ${boostCount}`,
+                    `${cfg.boostTitle} ${boostCount}`,
                     boostStart,
                     workingDuration,
-                    `Level ${level}: ${formatTime(researchProgress)} research progress, including ${formatTime(extra)} extra progress.`
+                    `Level ${level}: ${formatTime(progress)} ${cfg.progressWord}, including ${formatTime(extra)} extra progress.`
                 )
             );
 
-            remaining -= researchProgress;
+            remaining -= progress;
             elapsed = boostEnd;
             extraProgress += extra;
 
@@ -976,7 +878,7 @@ function calculateModel() {
                 number: boostCount,
                 startHours: boostStart,
                 endHours: boostEnd,
-                progress: researchProgress,
+                progress,
                 extra,
                 duration: workingDuration,
                 remaining: Math.max(0, remaining),
@@ -988,8 +890,6 @@ function calculateModel() {
             // The next workday starts 23 hours after this assignment began.
             const nextStart = boostStart + WORKDAY_HOURS;
             const normalGap = nextStart - boostEnd;
-
-            // Normal research continues during the cooldown.
             const normalProgress = Math.min(remaining, normalGap);
 
             if (normalProgress > EPSILON) {
@@ -999,7 +899,7 @@ function calculateModel() {
                         `Cooldown after Boost ${boostCount}`,
                         boostEnd,
                         normalProgress,
-                        "The Lab Apprentice is unavailable. Normal research continues."
+                        cfg.cooldownDetail
                     )
                 );
 
@@ -1013,7 +913,6 @@ function calculateModel() {
         }
     }
 
-    const completionDate = addHours(startDate, elapsed);
     const saved = Math.max(0, original - elapsed);
     const theoreticalExtra = boostCount * level;
     const efficiency = theoreticalExtra > 0
@@ -1031,427 +930,770 @@ function calculateModel() {
         averageSaved: boostCount ? extraProgress / boostCount : 0,
         efficiency,
         theoreticalExtra,
-        startDate,
-        completionDate,
+        reductionPercent: original > 0 ? (saved / original) * 100 : 0,
+        speedup: elapsed > EPSILON ? original / elapsed : 1,
         boosts,
         segments
     };
 }
 
-/* ---------- Rendering ---------- */
+/* ====================================================================
+   Panel markup (generated from one template so both tabs get
+   identical, correctly prefixed IDs: "lab-..." and "builder-...")
+   ==================================================================== */
 
-function renderResults(data) {
-    $("original").textContent = formatTime(data.original);
-    $("actual").textContent = formatTime(data.elapsed);
-    $("saved").textContent = formatTime(data.saved);
-    $("boosts").textContent = data.boostCount;
+function panelHTML(cfg) {
+    const p = cfg.key;
 
-    const percentage = Math.min(100, data.elapsed / data.original * 100);
-
-    $("normal-bar").style.width = "100%";
-    $("apprentice-bar").style.width = percentage + "%";
-    $("normal-percent").textContent = "100%";
-    $("apprentice-percent").textContent = percentage.toFixed(1) + "%";
-
-    $("extraProgress").textContent = formatTime(data.extraProgress);
-    $("analyticsSaved").textContent = formatTime(data.saved);
-    $("averageSaved").textContent = formatTime(data.averageSaved);
-    $("efficiency").textContent = data.efficiency.toFixed(1) + "%";
-
-    $("timelineBoosts").textContent = data.boostCount;
-    $("totalReduced").textContent = formatTime(data.saved);
-    $("completionDate").textContent = formatDate(data.completionDate);
-
-    renderBoostTable(data);
-    renderBreakdown(data);
-    renderVisualTimeline(data);
-    updateCountdown();
-}
-
-function renderBoostTable(data) {
-    const tbody = $("timelineBody");
-    tbody.innerHTML = "";
-
-    if (!data.boosts.length) {
-        const tr = document.createElement("tr");
-        const td = document.createElement("td");
-        td.colSpan = 5;
-        td.textContent = "Research completed before the first boost was available.";
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-        return;
+    let levelOptions = "";
+    for (let n = 1; n <= cfg.maxLevel; n++) {
+        const selected = n === cfg.maxLevel ? " selected" : "";
+        levelOptions +=
+            `<option value="${n}"${selected}>Level ${n} (+${n} hour${n > 1 ? "s" : ""})</option>`;
     }
 
-    data.boosts.forEach(boost => {
-        const tr = document.createElement("tr");
+    return `
+<section class="calculator card">
+    <h2>${cfg.formTitle}</h2>
 
-        const start = addHours(data.startDate, boost.startHours);
-        const end = addHours(data.startDate, boost.endHours);
+    <label>${cfg.durationLabel}</label>
+    <div class="time-inputs">
+        <input type="number" id="${p}-days" placeholder="Days" aria-label="Days" min="0" max="${MAX_DAYS}" step="1" inputmode="numeric" value="0">
+        <input type="number" id="${p}-hours" placeholder="Hours" aria-label="Hours" min="0" max="23" step="1" inputmode="numeric" value="0">
+        <input type="number" id="${p}-minutes" placeholder="Minutes" aria-label="Minutes" min="0" max="59" step="1" inputmode="numeric" value="0">
+    </div>
 
-        const values = [
-            `Boost ${boost.number}`,
-            formatDate(start),
-            formatDate(end),
-            formatTime(boost.extra),
-            formatTime(boost.remaining)
-        ];
+    <label for="${p}-level">${cfg.levelLabel}</label>
+    <select id="${p}-level">${levelOptions}</select>
 
-        values.forEach(value => {
-            const td = document.createElement("td");
-            td.textContent = value;
-            tr.appendChild(td);
+    <label for="${p}-start">${cfg.startLabel}</label>
+    <input type="datetime-local" id="${p}-start">
+
+    <label for="${p}-timezone">Display Timezone</label>
+    <select id="${p}-timezone">
+        <option value="local">Device Local Time</option>
+        <option value="UTC">UTC</option>
+    </select>
+
+    <label>${cfg.cooldownLabel}</label>
+    <div class="time-inputs cooldown-inputs">
+        <input type="number" id="${p}-cdHours" placeholder="Hours" aria-label="Cooldown hours" min="0" max="23" step="1" inputmode="numeric" value="0">
+        <input type="number" id="${p}-cdMinutes" placeholder="Minutes" aria-label="Cooldown minutes" min="0" max="59" step="1" inputmode="numeric" value="0">
+    </div>
+    <p class="helper-note">${cfg.cooldownNote}</p>
+
+    <button type="button" id="${p}-calculate">${cfg.calcLabel}</button>
+    <button type="button" id="${p}-reset" class="reset-btn">Reset</button>
+    <p id="${p}-error" class="error" role="alert"></p>
+</section>
+
+<section class="results">
+    <h2>Calculation Results</h2>
+
+    <div class="result-grid">
+        <div class="result-card">
+            <span>${cfg.originalLabel}</span>
+            <h3 id="${p}-original">--</h3>
+        </div>
+        <div class="result-card highlight">
+            <span>${cfg.actualLabel}</span>
+            <h3 id="${p}-actual">--</h3>
+        </div>
+        <div class="result-card">
+            <span>Total Time Saved</span>
+            <h3 id="${p}-saved">--</h3>
+        </div>
+        <div class="result-card">
+            <span>Boosts Used</span>
+            <h3 id="${p}-boosts">--</h3>
+        </div>
+    </div>
+
+    <!-- LIVE COOLDOWN -->
+    <section class="card feature-card">
+        <h2>⏱️ Live Apprentice Countdown</h2>
+        <p class="section-description">${cfg.countdownDesc}</p>
+        <div class="countdown-panel">
+            <div id="${p}-cooldownStatus" class="countdown-status">Calculate to start countdown</div>
+            <div id="${p}-cooldownTimer" class="countdown-timer">--:--:--</div>
+            <p id="${p}-nextAvailable" class="countdown-date">Next availability: --</p>
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="comparison card">
+        <h3>${cfg.comparisonTitle}</h3>
+
+        <div class="bar-label">
+            <span>${cfg.normalLabel}</span>
+            <span id="${p}-normal-percent">100%</span>
+        </div>
+        <div class="progress">
+            <div id="${p}-normal-bar" class="bar normal-bar"></div>
+        </div>
+
+        <div class="bar-label">
+            <span>${cfg.helperLabel}</span>
+            <span id="${p}-apprentice-percent">0%</span>
+        </div>
+        <div class="progress">
+            <div id="${p}-apprentice-bar" class="bar apprentice-bar"></div>
+        </div>
+    </section>
+
+    <!-- BOOST ANALYTICS -->
+    <section class="card analytics-card">
+        <h2>📊 Boost Efficiency Analytics</h2>
+        <p class="section-description">${cfg.analyticsDesc}</p>
+
+        <div class="analytics-grid">
+            <div class="analytics-item">
+                <span>${cfg.extraLabel}</span>
+                <h3 id="${p}-extraProgress">--</h3>
+            </div>
+            <div class="analytics-item">
+                <span>Total Time Saved</span>
+                <h3 id="${p}-analyticsSaved">--</h3>
+            </div>
+            <div class="analytics-item">
+                <span>Average Saved Per Boost</span>
+                <h3 id="${p}-averageSaved">--</h3>
+            </div>
+            <div class="analytics-item">
+                <span>Boost Efficiency</span>
+                <h3 id="${p}-efficiency">--</h3>
+            </div>
+            <div class="analytics-item">
+                <span>Time Reduction</span>
+                <h3 id="${p}-reduction">--</h3>
+            </div>
+            <div class="analytics-item">
+                <span>Completion Speed</span>
+                <h3 id="${p}-speedup">--</h3>
+            </div>
+        </div>
+
+        <p class="helper-note">${cfg.efficiencyNote}</p>
+    </section>
+
+    <!-- VISUAL TIMELINE -->
+    <section class="card visual-timeline-card">
+        <h2>🗓️ ${cfg.timelineTitle}</h2>
+        <p class="section-description">${cfg.timelineDesc}</p>
+
+        <div class="timeline-legend">
+            <span><i class="legend-dot normal-dot"></i> ${cfg.normalLegend}</span>
+            <span><i class="legend-dot boost-dot"></i> Apprentice boost</span>
+            <span><i class="legend-dot cooldown-dot"></i> Cooldown</span>
+            <span><i class="legend-dot complete-dot"></i> Completion</span>
+        </div>
+
+        <div id="${p}-visualTimeline" class="visual-timeline">
+            <p class="empty-message">${cfg.emptyTimeline}</p>
+        </div>
+    </section>
+
+    <!-- BREAKDOWN -->
+    <section class="breakdown card">
+        <h2>⚡ Boost Breakdown</h2>
+        <div id="${p}-breakdown-list" class="breakdown-list">
+            <p>${cfg.emptyBreakdown}</p>
+        </div>
+    </section>
+
+    <!-- DETAILED TABLE -->
+    <section class="breakdown card">
+        <h2>📅 Detailed Boost Timeline</h2>
+
+        <div class="timeline-summary">
+            <div>
+                <span>Total Boosts</span>
+                <h3 id="${p}-timelineBoosts">--</h3>
+            </div>
+            <div>
+                <span>${cfg.totalReducedLabel}</span>
+                <h3 id="${p}-totalReduced">--</h3>
+            </div>
+            <div>
+                <span>Final Completion</span>
+                <h3 id="${p}-completionDate">--</h3>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="boost-table">
+                <thead>
+                    <tr>
+                        <th>Boost</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Extra Progress</th>
+                        <th>${cfg.remainingHeader}</th>
+                    </tr>
+                </thead>
+                <tbody id="${p}-timelineBody">
+                    <tr><td colspan="5">Calculate to see timeline</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>`;
+}
+
+/* ====================================================================
+   Calculator factory: one fully independent instance per tab
+   ==================================================================== */
+
+function createCalculator(cfg) {
+    const p = cfg.key;
+    const $ = name => document.getElementById(`${p}-${name}`);
+
+    let state = null;          // last successful calculation
+    let currentTz = "local";   // timezone the start field is currently expressed in
+
+    const INPUT_NAMES = ["days", "hours", "minutes", "level", "start", "cdHours", "cdMinutes"];
+
+    /* ---------- Errors ---------- */
+
+    function clearErrors() {
+        $("error").textContent = "";
+        INPUT_NAMES.concat(["timezone"]).forEach(name => $(name).classList.remove("invalid"));
+    }
+
+    function showErrors(errors, badFields) {
+        $("error").textContent = errors.join("\n");
+        INPUT_NAMES.forEach(name => {
+            $(name).classList.toggle("invalid", badFields.has(name));
         });
-
-        tbody.appendChild(tr);
-    });
-}
-
-function renderBreakdown(data) {
-    const list = $("breakdown-list");
-    list.innerHTML = "";
-
-    if (data.initialWait > 0) {
-        addRow(
-            list,
-            "Initial normal research during cooldown",
-            formatTime(Math.min(data.initialWait, data.original))
-        );
     }
 
-    if (!data.boosts.length) {
-        addRow(list, "Lab Apprentice", "Not required");
-    }
+    /* ---------- Input reading and validation ---------- */
 
-    data.boosts.forEach(boost => {
-        addRow(
-            list,
-            `Boost ${boost.number} — total progress`,
-            formatTime(boost.progress)
-        );
+    function readWholeNumber(name, label, max, errors, bad) {
+        const input = $(name);
+        const raw = input.value.trim();
 
-        addRow(
-            list,
-            `Boost ${boost.number} — extra progress`,
-            formatTime(boost.extra)
-        );
-    });
-
-    addRow(list, "Total extra research progress", formatTime(data.extraProgress));
-    addRow(list, "Total time saved", formatTime(data.saved));
-}
-
-function addRow(parent, label, value) {
-    const div = document.createElement("div");
-    div.className = "breakdown-item";
-
-    const left = document.createElement("span");
-    left.textContent = label;
-
-    const right = document.createElement("span");
-    right.textContent = value;
-
-    div.append(left, right);
-    parent.appendChild(div);
-}
-
-function renderVisualTimeline(data) {
-    const container = $("visualTimeline");
-    container.innerHTML = "";
-
-    const total = data.elapsed || 1;
-
-    const events = [...data.segments];
-
-    events.push({
-        type: "complete",
-        title: "Research Completed",
-        startHours: data.elapsed,
-        endHours: data.elapsed,
-        duration: 0,
-        detail: `Final completion: ${formatDate(data.completionDate)}`
-    });
-
-    events.forEach(event => {
-        const wrapper = document.createElement("div");
-        wrapper.className = `timeline-event ${event.type}-event`;
-
-        const top = document.createElement("div");
-        top.className = "event-top";
-
-        const title = document.createElement("span");
-        title.className = "event-title";
-        title.textContent = event.title;
-
-        const duration = document.createElement("span");
-        duration.className = "event-duration";
-        duration.textContent = event.type === "complete"
-            ? "DONE"
-            : formatTime(event.duration);
-
-        top.append(title, duration);
-
-        const time = document.createElement("div");
-        time.className = "event-time";
-
-        const start = addHours(data.startDate, event.startHours);
-        const end = addHours(data.startDate, event.endHours);
-
-        time.textContent = event.type === "complete"
-            ? formatDate(end)
-            : `${formatDate(start)} → ${formatDate(end)}`;
-
-        wrapper.append(top, time);
-
-        if (event.detail) {
-            const detail = document.createElement("p");
-            detail.className = "event-detail";
-            detail.textContent = event.detail;
-            wrapper.appendChild(detail);
+        if (input.validity && input.validity.badInput) {
+            errors.push(`${label} must be a number.`);
+            bad.add(name);
+            return 0;
         }
 
-        if (event.type !== "complete") {
-            const track = document.createElement("div");
-            track.className = "timeline-track";
+        const value = raw === "" ? 0 : Number(raw);
 
-            const fill = document.createElement("div");
-            fill.className = `timeline-track-fill ${event.type}-fill`;
-
-            fill.style.width = Math.max(
-                1,
-                (event.duration / total) * 100
-            ) + "%";
-
-            track.appendChild(fill);
-            wrapper.appendChild(track);
+        if (!Number.isFinite(value) || !Number.isInteger(value) || value < 0) {
+            errors.push(`${label} must be a whole number of 0 or more.`);
+            bad.add(name);
+            return 0;
         }
 
-        container.appendChild(wrapper);
-    });
-}
-
-/* ---------- Countdown ---------- */
-
-function updateCountdown() {
-    if (!calculation) return;
-
-    const now = Date.now();
-    const data = calculation;
-
-    const futureBoost = data.boosts.find(boost => {
-        const boostStart = addHours(data.startDate, boost.startHours).getTime();
-        return boostStart > now;
-    });
-
-    // If the research is already complete, no more boosts are needed.
-    if (now >= data.completionDate.getTime()) {
-        $("cooldownStatus").textContent = "Research completed";
-        $("cooldownTimer").textContent = "COMPLETE";
-        $("nextAvailable").textContent =
-            `Completed: ${formatDate(data.completionDate)}`;
-        return;
-    }
-
-    if (!data.boosts.length) {
-        const firstAvailable = addHours(data.startDate, data.initialWait);
-
-        if (now < firstAvailable.getTime()) {
-            showCountdown(firstAvailable, "Waiting for first Lab Apprentice availability");
-        } else {
-            $("cooldownStatus").textContent =
-                "No boost required — research finishes before another assignment.";
-            $("cooldownTimer").textContent = "NOT NEEDED";
-            $("nextAvailable").textContent =
-                `Research completes: ${formatDate(data.completionDate)}`;
+        if (value > max) {
+            errors.push(`${label} cannot exceed ${max}.`);
+            bad.add(name);
         }
 
-        return;
+        return value;
     }
 
-    if (futureBoost) {
-        const target = addHours(data.startDate, futureBoost.startHours);
+    function readInputs() {
+        const errors = [];
+        const bad = new Set();
+        const tz = $("timezone").value;
 
-        if (now < target.getTime()) {
-            showCountdown(target, "Time until next Lab Apprentice availability");
+        const days = readWholeNumber("days", "Days", MAX_DAYS, errors, bad);
+        const hours = readWholeNumber("hours", "Hours", 23, errors, bad);
+        const minutes = readWholeNumber("minutes", "Minutes", 59, errors, bad);
+        const cdH = readWholeNumber("cdHours", "Cooldown hours", 23, errors, bad);
+        const cdM = readWholeNumber("cdMinutes", "Cooldown minutes", 59, errors, bad);
+
+        const level = Number($("level").value);
+
+        if (!Number.isInteger(level) || level < 1 || level > cfg.maxLevel) {
+            errors.push(`Select a valid ${cfg.helper} level (1–${cfg.maxLevel}).`);
+            bad.add("level");
+        }
+
+        if (!bad.has("cdHours") && !bad.has("cdMinutes") && cdH * 60 + cdM > WORKDAY_HOURS * 60) {
+            errors.push("Cooldown cannot exceed 23 hours.");
+            bad.add("cdHours");
+            bad.add("cdMinutes");
+        }
+
+        const original = days * 24 + hours + minutes / 60;
+
+        if (!bad.has("days") && !bad.has("hours") && !bad.has("minutes") && original <= 0) {
+            errors.push("Enter a duration greater than zero.");
+            bad.add("days");
+            bad.add("hours");
+            bad.add("minutes");
+        }
+
+        const startDate = parseStartDate($("start").value, tz);
+
+        if (!startDate || isNaN(startDate.getTime())) {
+            errors.push(`Please select a valid ${cfg.noun} start date and time.`);
+            bad.add("start");
+        }
+
+        return {
+            errors,
+            bad,
+            values: { original, level, initialWait: cdH + cdM / 60, startDate, tz }
+        };
+    }
+
+    /* ---------- Rendering ---------- */
+
+    function setText(name, text) {
+        $(name).textContent = text;
+    }
+
+    function clearResults() {
+        ["original", "actual", "saved", "boosts",
+         "extraProgress", "analyticsSaved", "averageSaved", "efficiency", "reduction", "speedup",
+         "timelineBoosts", "totalReduced", "completionDate"
+        ].forEach(name => setText(name, "--"));
+
+        $("normal-bar").style.width = "0%";
+        $("apprentice-bar").style.width = "0%";
+        setText("normal-percent", "100%");
+        setText("apprentice-percent", "0%");
+
+        setText("cooldownStatus", "Calculate to start countdown");
+        setText("cooldownTimer", "--:--:--");
+        setText("nextAvailable", "Next availability: --");
+
+        $("visualTimeline").innerHTML =
+            `<p class="empty-message">${cfg.emptyTimeline}</p>`;
+        $("timelineBody").innerHTML =
+            '<tr><td colspan="5">Calculate to see timeline</td></tr>';
+        $("breakdown-list").innerHTML = `<p>${cfg.emptyBreakdown}</p>`;
+    }
+
+    function renderResults(data) {
+        const fmt = date => formatDate(date, data.tz);
+
+        setText("original", formatTime(data.original));
+        setText("actual", formatTime(data.elapsed));
+        setText("saved", formatTime(data.saved));
+        setText("boosts", String(data.boostCount));
+
+        const percentage = Math.min(100, data.elapsed / data.original * 100);
+
+        $("normal-bar").style.width = "100%";
+        $("apprentice-bar").style.width = percentage + "%";
+        setText("normal-percent", `100% (${formatTime(data.original)})`);
+        setText("apprentice-percent", `${percentage.toFixed(1)}% (${formatTime(data.elapsed)})`);
+
+        setText("extraProgress", formatTime(data.extraProgress));
+        setText("analyticsSaved", formatTime(data.saved));
+        setText("averageSaved", formatTime(data.averageSaved));
+        setText("efficiency", data.efficiency.toFixed(1) + "%");
+        setText("reduction", data.reductionPercent.toFixed(1) + "%");
+        setText("speedup", data.speedup.toFixed(2) + "x");
+
+        setText("timelineBoosts", String(data.boostCount));
+        setText("totalReduced", formatTime(data.saved));
+        setText("completionDate", fmt(data.completionDate));
+
+        renderBoostTable(data, fmt);
+        renderBreakdown(data);
+        renderVisualTimeline(data, fmt);
+        updateCountdown();
+    }
+
+    function renderBoostTable(data, fmt) {
+        const tbody = $("timelineBody");
+        tbody.innerHTML = "";
+
+        if (!data.boosts.length) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 5;
+            td.textContent = cfg.noBoostTable;
+            tr.appendChild(td);
+            tbody.appendChild(tr);
             return;
         }
+
+        const fragment = document.createDocumentFragment();
+
+        data.boosts.forEach(boost => {
+            const tr = document.createElement("tr");
+
+            [
+                `Boost ${boost.number}`,
+                fmt(addHours(data.startDate, boost.startHours)),
+                fmt(addHours(data.startDate, boost.endHours)),
+                formatTime(boost.extra),
+                formatTime(boost.remaining)
+            ].forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+
+            fragment.appendChild(tr);
+        });
+
+        tbody.appendChild(fragment);
     }
 
-    // The helper may be available now, but no future boost is scheduled.
-    // This can occur after the last required boost.
-    const lastBoost = data.boosts[data.boosts.length - 1];
-    const nextAvailability = addHours(data.startDate, lastBoost.startHours + WORKDAY_HOURS);
+    function addRow(parent, label, value) {
+        const div = document.createElement("div");
+        div.className = "breakdown-item";
 
-    if (now < nextAvailability.getTime() && now >= data.completionDate.getTime()) {
-        $("cooldownStatus").textContent = "Research completed";
-        $("cooldownTimer").textContent = "COMPLETE";
-        $("nextAvailable").textContent =
-            `Completed: ${formatDate(data.completionDate)}`;
-        return;
+        const left = document.createElement("span");
+        left.textContent = label;
+
+        const right = document.createElement("span");
+        right.textContent = value;
+
+        div.append(left, right);
+        parent.appendChild(div);
     }
 
-    if (now < nextAvailability.getTime()) {
-        showCountdown(nextAvailability, "Time until next Lab Apprentice workday");
-        return;
+    function renderBreakdown(data) {
+        const list = $("breakdown-list");
+        list.innerHTML = "";
+
+        if (data.initialWait > 0) {
+            addRow(list, cfg.initialBreakdown,
+                formatTime(Math.min(data.initialWait, data.original)));
+        }
+
+        if (!data.boosts.length) {
+            addRow(list, cfg.helper, "Not required");
+        }
+
+        data.boosts.forEach(boost => {
+            addRow(list, `Boost ${boost.number} — total progress`, formatTime(boost.progress));
+            addRow(list, `Boost ${boost.number} — extra progress`, formatTime(boost.extra));
+        });
+
+        addRow(list, `Total extra ${cfg.noun} progress`, formatTime(data.extraProgress));
+        addRow(list, "Total time saved", formatTime(data.saved));
     }
 
-    $("cooldownStatus").textContent =
-        "No further boost scheduled for this research.";
-    $("cooldownTimer").textContent = "AVAILABLE";
-    $("nextAvailable").textContent =
-        "The Lab Apprentice is available, but this research needs no more boosts.";
+    function renderVisualTimeline(data, fmt) {
+        const container = $("visualTimeline");
+        container.innerHTML = "";
+
+        const total = data.elapsed || 1;
+        const events = data.segments.slice();
+
+        events.push({
+            type: "complete",
+            title: cfg.completeTitle,
+            startHours: data.elapsed,
+            endHours: data.elapsed,
+            duration: 0,
+            detail: `Final completion: ${fmt(data.completionDate)}`
+        });
+
+        const fragment = document.createDocumentFragment();
+
+        events.forEach(event => {
+            const wrapper = document.createElement("div");
+            wrapper.className = `timeline-event ${event.type}-event`;
+
+            const top = document.createElement("div");
+            top.className = "event-top";
+
+            const title = document.createElement("span");
+            title.className = "event-title";
+            title.textContent = event.title;
+
+            const duration = document.createElement("span");
+            duration.className = "event-duration";
+            duration.textContent = event.type === "complete" ? "DONE" : formatTime(event.duration);
+
+            top.append(title, duration);
+
+            const time = document.createElement("div");
+            time.className = "event-time";
+
+            const start = addHours(data.startDate, event.startHours);
+            const end = addHours(data.startDate, event.endHours);
+
+            time.textContent = event.type === "complete"
+                ? fmt(end)
+                : `${fmt(start)} → ${fmt(end)}`;
+
+            wrapper.append(top, time);
+
+            if (event.detail) {
+                const detail = document.createElement("p");
+                detail.className = "event-detail";
+                detail.textContent = event.detail;
+                wrapper.appendChild(detail);
+            }
+
+            if (event.type !== "complete") {
+                const track = document.createElement("div");
+                track.className = "timeline-track";
+
+                const fill = document.createElement("div");
+                fill.className = `timeline-track-fill ${event.type}-fill`;
+                fill.style.width = Math.min(100, Math.max(1, (event.duration / total) * 100)) + "%";
+
+                track.appendChild(fill);
+                wrapper.appendChild(track);
+                            }
+
+            fragment.appendChild(wrapper);
+        });
+
+        container.appendChild(fragment);
+    }
+
+    /* ---------- Live countdown ---------- */
+
+    function showCountdown(targetDate, label, nextLine) {
+        const difference = Math.max(0, targetDate.getTime() - Date.now());
+
+        const totalSeconds = Math.floor(difference / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        const clock = [pad2(hours), pad2(minutes), pad2(seconds)].join(":");
+
+        setText("cooldownStatus", label);
+        setText("cooldownTimer", days > 0 ? `${days}d ${clock}` : clock);
+        setText("nextAvailable", nextLine);
+    }
+
+    function updateCountdown() {
+        if (!state) return;
+
+        const data = state;
+        const fmt = date => formatDate(date, data.tz);
+        const now = Date.now();
+
+        const startMs = data.startDate.getTime();
+        const completionMs = data.completionDate.getTime();
+        const firstAvailableMs = startMs + data.initialWait * HOUR_MS;
+
+        // Finished.
+        if (now >= completionMs) {
+            setText("cooldownStatus", `${cfg.completeWord} completed`);
+            setText("cooldownTimer", "COMPLETE");
+            setText("nextAvailable", `Completed: ${fmt(data.completionDate)}`);
+            return;
+        }
+
+        // Not started yet.
+        if (now < startMs) {
+            showCountdown(
+                data.startDate,
+                `${cfg.completeWord} has not started yet — starts in`,
+                `First ${cfg.helper} availability: ${fmt(new Date(firstAvailableMs))}`
+            );
+            return;
+        }
+
+        // Helper currently working.
+        const active = data.boosts.find(boost =>
+            now >= startMs + boost.startHours * HOUR_MS &&
+            now < startMs + boost.endHours * HOUR_MS
+        );
+
+        if (active) {
+            const boostEnd = addHours(data.startDate, active.endHours);
+            const nextWorkday = addHours(data.startDate, active.startHours + WORKDAY_HOURS);
+
+            showCountdown(
+                boostEnd,
+                `${cfg.helper} is working now (Boost ${active.number}) — ends in`,
+                active.final
+                    ? `Final boost — ${cfg.noun} completes: ${fmt(data.completionDate)}`
+                    : `Next availability: ${fmt(nextWorkday)}`
+            );
+            return;
+        }
+
+        // Waiting for the next availability on the 23-hour cycle.
+        let nextMs;
+
+        if (now < firstAvailableMs) {
+            nextMs = firstAvailableMs;
+        } else {
+            const cycles = Math.floor((now - firstAvailableMs) / WORKDAY_MS) + 1;
+            nextMs = firstAvailableMs + cycles * WORKDAY_MS;
+        }
+
+        const nextDate = new Date(nextMs);
+
+        if (nextMs < completionMs) {
+            showCountdown(
+                nextDate,
+                `Time until next ${cfg.helper} availability`,
+                `Next availability: ${fmt(nextDate)}`
+            );
+        } else {
+            showCountdown(
+                nextDate,
+                `No further boost needed — ${cfg.noun} finishes first. Cooldown ends in`,
+                `${cfg.completeWord} completes: ${fmt(data.completionDate)}`
+            );
+        }
+    }
+
+    /* ---------- Main actions ---------- */
+
+    function calculate() {
+        const result = readInputs();
+
+        if (result.errors.length) {
+            showErrors(result.errors, result.bad);
+            state = null;
+            clearResults();
+            setText("cooldownStatus", "Unable to calculate");
+            return;
+        }
+
+        try {
+            const v = result.values;
+            const schedule = computeSchedule(v.original, v.level, v.initialWait, cfg);
+
+            state = Object.assign(schedule, {
+                startDate: v.startDate,
+                completionDate: addHours(v.startDate, schedule.elapsed),
+                tz: v.tz
+            });
+
+            clearErrors();
+            renderResults(state);
+        } catch (error) {
+            state = null;
+            clearResults();
+            showErrors([error.message], new Set());
+            setText("cooldownStatus", "Unable to calculate");
+        }
+    }
+
+    function setDefaultStart() {
+        const tz = $("timezone").value;
+        const now = new Date();
+        now.setSeconds(0, 0);
+        $("start").value = toInputValue(now, tz);
+        currentTz = tz;
+    }
+
+    function reset() {
+        $("days").value = 0;
+        $("hours").value = 0;
+        $("minutes").value = 0;
+        $("level").value = String(cfg.maxLevel);
+        $("cdHours").value = 0;
+        $("cdMinutes").value = 0;
+        $("timezone").value = "local";
+
+        setDefaultStart();
+
+        state = null;
+        clearErrors();
+        clearResults();
+    }
+
+    function onTimezoneChange() {
+        const newTz = $("timezone").value;
+        const instant = parseStartDate($("start").value, currentTz);
+
+        // Keep the same moment in time when the display timezone changes.
+        if (instant && !isNaN(instant.getTime())) {
+            $("start").value = toInputValue(instant, newTz);
+        }
+
+        currentTz = newTz;
+        calculate();
+    }
+
+    function init() {
+        const panel = document.getElementById(`panel-${p}`);
+        panel.innerHTML = panelHTML(cfg);
+
+        setDefaultStart();
+
+        // Automatic recalculation whenever an input changes.
+        ["days", "hours", "minutes", "level", "start", "cdHours", "cdMinutes"].forEach(name => {
+            $(name).addEventListener("input", calculate);
+            $(name).addEventListener("change", calculate);
+        });
+
+        $("timezone").addEventListener("change", onTimezoneChange);
+        $("calculate").addEventListener("click", calculate);
+        $("reset").addEventListener("click", reset);
+    }
+
+    return { cfg, init, calculate, reset, updateCountdown };
 }
 
-function showCountdown(targetDate, label) {
-    const difference = Math.max(0, targetDate.getTime() - Date.now());
+/* ====================================================================
+   App start-up: tabs and the shared one-second countdown tick
+   ==================================================================== */
 
-    const totalSeconds = Math.floor(difference / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+const calculators = {
+    lab: createCalculator(CONFIGS.lab),
+    builder: createCalculator(CONFIGS.builder)
+};
 
-    const clock = [
-        String(hours).padStart(2, "0"),
-        String(minutes).padStart(2, "0"),
-        String(seconds).padStart(2, "0")
-    ].join(":");
+function switchTab(key) {
+    Object.keys(calculators).forEach(name => {
+        const active = name === key;
+        const tab = document.getElementById(`tab-${name}`);
+        const panel = document.getElementById(`panel-${name}`);
 
-    $("cooldownStatus").textContent = label;
-    $("cooldownTimer").textContent = days > 0
-        ? `${days}d ${clock}`
-        : clock;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+        panel.hidden = !active;
+    });
 
-    $("nextAvailable").textContent =
-        `Next availability: ${formatDate(targetDate)}`;
+    calculators[key].updateCountdown();
 }
 
-/* ---------- Persistence ---------- */
-
-function saveInputs() {
-    storageSet({
-        days: daysInput.value,
-        hours: hoursInput.value,
-        minutes: minutesInput.value,
-        level: levelInput.value,
-        cdH: cooldownHours.value,
-        cdM: cooldownMinutes.value,
-        start: $("startDate").value,
-        timezone: $("timezone").value
+function tickAll() {
+    Object.keys(calculators).forEach(name => {
+        try {
+            calculators[name].updateCountdown();
+        } catch (error) {
+            console.error(error);
+        }
     });
 }
 
-/* ---------- Main actions ---------- */
+function startApp() {
+    Object.keys(calculators).forEach(name => calculators[name].init());
 
-function calculateResearch() {
-    $("error").textContent = "";
+    Object.keys(calculators).forEach(name => {
+        const tab = document.getElementById(`tab-${name}`);
 
-    try {
-        calculation = calculateModel();
-        renderResults(calculation);
-        saveInputs();
+        tab.addEventListener("click", () => switchTab(name));
 
-        if (countdownInterval) {
-            clearInterval(countdownInterval);
-        }
+        tab.addEventListener("keydown", event => {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                const other = name === "lab" ? "builder" : "lab";
+                switchTab(other);
+                document.getElementById(`tab-${other}`).focus();
+            }
+        });
+    });
 
-        countdownInterval = setInterval(updateCountdown, 1000);
-    } catch (error) {
-        $("error").textContent = error.message;
-        calculation = null;
+    switchTab("lab");
 
-        if (countdownInterval) {
-            clearInterval(countdownInterval);
-            countdownInterval = null;
-        }
+    setInterval(tickAll, 1000);
 
-        $("cooldownStatus").textContent = "Unable to calculate";
-        $("cooldownTimer").textContent = "--:--:--";
-        $("nextAvailable").textContent = "Next availability: --";
-    }
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) tickAll();
+    });
 }
 
-// Automatic recalculation when inputs change.
-[
-    daysInput,
-    hoursInput,
-    minutesInput,
-    levelInput,
-    cooldownHours,
-    cooldownMinutes,
-    $("startDate"),
-    $("timezone")
-].forEach(input => {
-    input.addEventListener("input", calculateResearch);
-    input.addEventListener("change", calculateResearch);
-});
-
-$("calculate").addEventListener("click", calculateResearch);
-
-// Reset everything.
-$("reset").addEventListener("click", () => {
-    daysInput.value = 0;
-    hoursInput.value = 0;
-    minutesInput.value = 0;
-    levelInput.value = 12;
-    cooldownHours.value = 0;
-    cooldownMinutes.value = 0;
-
-    $("startDate").value = "";
-    $("timezone").value = "local";
-
-    storageClear();
-
-    if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null;
-    }
-
-    calculation = null;
-
-    [
-        "original", "actual", "saved", "boosts",
-        "extraProgress", "analyticsSaved", "averageSaved", "efficiency",
-        "timelineBoosts", "totalReduced", "completionDate"
-    ].forEach(id => $(id).textContent = "--");
-
-    $("normal-bar").style.width = "0%";
-    $("apprentice-bar").style.width = "0%";
-    $("normal-percent").textContent = "100%";
-    $("apprentice-percent").textContent = "0%";
-
-    $("cooldownStatus").textContent = "Calculate to start countdown";
-    $("cooldownTimer").textContent = "--:--:--";
-    $("nextAvailable").textContent = "Next availability: --";
-
-    $("visualTimeline").innerHTML =
-        '<p class="empty-message">Calculate to view your research timeline.</p>';
-
-    $("timelineBody").innerHTML =
-        '<tr><td colspan="5">Calculate to see timeline</td></tr>';
-
-    $("breakdown-list").innerHTML =
-        "<p>Enter research duration to see the breakdown.</p>";
-
-    $("error").textContent = "";
-});
-
-// Restore saved inputs (safe even if storage is blocked).
-window.addEventListener("DOMContentLoaded", () => {
-    const saved = storageGet();
-
-    if (!saved) return;
-
-    daysInput.value = saved.days ?? 0;
-    hoursInput.value = saved.hours ?? 0;
-    minutesInput.value = saved.minutes ?? 0;
-    levelInput.value = saved.level ?? 12;
-    cooldownHours.value = saved.cdH ?? 0;
-    cooldownMinutes.value = saved.cdM ?? 0;
-    $("startDate").value = saved.start ?? "";
-    $("timezone").value = saved.timezone ?? "local";
-
-    if (saved.start) {
-        calculateResearch();
-    }
-});
+startApp();
 </script>
+</body>
+</html>
+     
+  
