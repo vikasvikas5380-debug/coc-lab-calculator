@@ -1,0 +1,16 @@
+# Private village exports & sample data
+sample.json
+*village*.json
+*export*.json
+
+# Credentials & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary test files & debug logs
+*.log
+*.tmp
+test_*.js
+scratch/

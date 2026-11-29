@@ -1088,6 +1088,9 @@ footer {
 
 <div id="import-toast" class="import-toast" role="status" aria-live="polite"></div>
 
+<!-- Centralized Clash of Clans Building & Entity Recognition Database -->
+<script src="coc_database.js"></script>
+
 <script>
 "use strict";
 
@@ -2160,113 +2163,51 @@ function startApp() {
 }
 
 /* ====================================================================
-   Clash of Clans Village JSON Importer
+   Clash of Clans Village JSON Importer (Comprehensive Recognition System)
    ==================================================================== */
 
+// Backwards-compatible COC_DATA reference backed by centralized COC_DATABASE
 const COC_DATA = {
-    helpers: {
-        93000000: { name: "Builder's Apprentice", icon: "🔨", key: "builder" },
-        93000001: { name: "Lab Assistant", icon: "🧪", key: "lab" }
+    get helpers() {
+        const db = getCocDatabase();
+        return (db && db.helpers) ? db.helpers : {
+            93000000: { name: "Builder's Apprentice", icon: "🔨", key: "builder" },
+            93000001: { name: "Lab Assistant", icon: "🧪", key: "lab" }
+        };
     },
-    names: {
-        1000000: { name: "Wall", icon: "🧱" },
-        1000001: { name: "Town Hall", icon: "🏛️" },
-        1000002: { name: "Cannon", icon: "🛡️" },
-        1000003: { name: "Archer Tower", icon: "🛡️" },
-        1000004: { name: "Mortar", icon: "🛡️" },
-        1000005: { name: "Wizard Tower", icon: "🛡️" },
-        1000006: { name: "Air Defense", icon: "🛡️" },
-        1000007: { name: "Hidden Tesla", icon: "⚡" },
-        1000008: { name: "Gold Storage", icon: "💰" },
-        1000009: { name: "Elixir Storage", icon: "🧪" },
-        1000010: { name: "Dark Elixir Storage", icon: "💎" },
-        1000011: { name: "Gold Mine", icon: "⛏️" },
-        1000012: { name: "Elixir Collector", icon: "🧴" },
-        1000013: { name: "Dark Elixir Drill", icon: "🛢️" },
-        1000014: { name: "Barracks", icon: "⛺" },
-        1000015: { name: "Dark Barracks", icon: "⛺" },
-        1000016: { name: "Spell Factory", icon: "⚗️" },
-        1000017: { name: "Dark Spell Factory", icon: "⚗️" },
-        1000018: { name: "Clan Castle", icon: "🏰" },
-        1000019: { name: "Army Camp", icon: "⛺" },
-        1000020: { name: "Laboratory", icon: "⚗️" },
-        1000021: { name: "Workshop", icon: "🛠️" },
-        1000022: { name: "Barbarian King Altar", icon: "👑" },
-        1000023: { name: "Archer Queen Altar", icon: "👑" },
-        1000024: { name: "Grand Warden Altar", icon: "👑" },
-        1000025: { name: "Air Sweeper", icon: "💨" },
-        1000026: { name: "Royal Champion Altar", icon: "👑" },
-        1000027: { name: "Bomb Tower", icon: "💣" },
-        1000028: { name: "X-Bow", icon: "🎯" },
-        1000029: { name: "Inferno Tower", icon: "🔥" },
-        1000030: { name: "Eagle Artillery", icon: "🦅" },
-        1000031: { name: "Scattershot", icon: "🪨" },
-        1000032: { name: "Siege Workshop", icon: "🛠️" },
-        1000059: { name: "Spell Tower", icon: "🔮" },
-        1000067: { name: "Monolith", icon: "🗿" },
-        1000070: { name: "Builder's Hut", icon: "🛖" },
-        1000071: { name: "Pet House", icon: "🐾" },
-        1000093: { name: "Blacksmith", icon: "⚒️" },
-        1000097: { name: "Crafting / Modules", icon: "⚙️" },
-        // Units
-        4000000: { name: "Barbarian", icon: "⚔️" },
-        4000001: { name: "Archer", icon: "🏹" },
-        4000002: { name: "Goblin", icon: "💰" },
-        4000003: { name: "Giant", icon: "🥊" },
-        4000004: { name: "Wall Breaker", icon: "💣" },
-        4000005: { name: "Balloon", icon: "🎈" },
-        4000006: { name: "Wizard", icon: "🧙" },
-        4000007: { name: "Healer", icon: "🧚" },
-        4000008: { name: "Dragon", icon: "🐉" },
-        4000009: { name: "P.E.K.K.A", icon: "🤖" },
-        4000010: { name: "Minion", icon: "🦇" },
-        4000011: { name: "Hog Rider", icon: "🐗" },
-        4000012: { name: "Valkyrie", icon: "🪓" },
-        4000013: { name: "Golem", icon: "🪨" },
-        4000014: { name: "Witch", icon: "🧙‍♀️" },
-        4000015: { name: "Lava Hound", icon: "🐕" },
-        4000016: { name: "Bowler", icon: "🎳" },
-        4000017: { name: "Baby Dragon", icon: "🐲" },
-        4000018: { name: "Miner", icon: "⛏️" },
-        4000022: { name: "Super Barbarian", icon: "⚔️" },
-        4000023: { name: "Super Archer", icon: "🏹" },
-        4000024: { name: "Super Wall Breaker", icon: "💣" },
-        4000025: { name: "Super Giant", icon: "🥊" },
-        4000051: { name: "Wall Wrecker", icon: "🚜" },
-        4000052: { name: "Battle Blimp", icon: "🛸" },
-        4000053: { name: "Yeti", icon: "❄️" },
-        4000058: { name: "Ice Golem", icon: "🧊" },
-        4000059: { name: "Electro Dragon", icon: "⚡" },
-        4000062: { name: "Stone Slammer", icon: "🪨" },
-        4000082: { name: "Headhunter", icon: "🎯" },
-        4000086: { name: "Dragon Rider", icon: "🐲" },
-        4000090: { name: "Electro Titan", icon: "⚡" },
-        4000098: { name: "Root Rider", icon: "🌳" },
-        4000110: { name: "Druid", icon: "🌿" },
-        // Spells
-        26000000: { name: "Lightning Spell", icon: "⚡" },
-        26000001: { name: "Healing Spell", icon: "💖" },
-        26000002: { name: "Rage Spell", icon: "😡" },
-        26000003: { name: "Jump Spell", icon: "🦘" },
-        26000004: { name: "Freeze Spell", icon: "❄️" },
-        26000005: { name: "Poison Spell", icon: "☠️" },
-        26000006: { name: "Earthquake Spell", icon: "🌋" },
-        26000007: { name: "Haste Spell", icon: "💨" },
-        26000008: { name: "Clone Spell", icon: "👥" },
-        26000009: { name: "Skeleton Spell", icon: "💀" },
-        26000010: { name: "Bat Spell", icon: "🦇" },
-        26000011: { name: "Invisibility Spell", icon: "👻" },
-        26000016: { name: "Recall Spell", icon: "🔄" },
-        26000017: { name: "Overgrowth Spell", icon: "🌱" },
-        26000028: { name: "Revive Spell", icon: "✨" }
+    get names() {
+        const db = getCocDatabase();
+        return (db && db.BUILDINGS) ? db.BUILDINGS : {};
     }
 };
 
-function getEntityInfo(id, defaultIcon, defaultPrefix) {
-    if (COC_DATA.names[id]) {
-        return COC_DATA.names[id];
+/**
+ * Universal Entity Lookup backed by COC_DATABASE
+ * Never guesses an unknown ID; returns clean diagnostic metadata.
+ */
+function getCocDatabase() {
+    if (typeof COC_DATABASE !== "undefined" && COC_DATABASE) return COC_DATABASE;
+    if (typeof window !== "undefined" && window.COC_DATABASE) return window.COC_DATABASE;
+    return null;
+}
+
+function getEntityInfo(id, defaultIcon, defaultPrefix, context = {}) {
+    const db = getCocDatabase();
+    if (db && typeof db.lookupEntity === "function") {
+        return db.lookupEntity(id, Object.assign({ defaultIcon, defaultPrefix }, context));
     }
-    return { name: `${defaultPrefix} #${id}`, icon: defaultIcon };
+    // Fallback if database script was blocked or loaded in isolated environment
+    return {
+        id: id,
+        name: `${defaultPrefix} (ID: ${id})`,
+        icon: defaultIcon || "❓",
+        village: context.village || "unknown",
+        category: "Unknown",
+        canUpgrade: false,
+        canHaveTimer: true,
+        isSpecial: false,
+        isUnknown: true
+    };
 }
 
 function escapeHTML(str) {
@@ -2316,6 +2257,11 @@ function parseCooldownSeconds(cooldownSeconds) {
     return { hours: h, minutes: m, seconds: s, totalSeconds: clamped };
 }
 
+/**
+ * Comprehensive Village JSON Parser
+ * Recognizes all buildings, traps, helpers, inventory across Home Village and Builder Base.
+ * Unknown IDs are strictly flagged in diagnostics without guessing.
+ */
 function parseVillageJSON(input) {
     let data;
     if (typeof input === "string") {
@@ -2338,6 +2284,12 @@ function parseVillageJSON(input) {
         throw new Error("Invalid village export: Missing 'helpers' array.");
     }
 
+    // Reset database diagnostic registry for fresh session
+    const db = getCocDatabase();
+    if (db && typeof db.resetDiagnostics === "function") {
+        db.resetDiagnostics();
+    }
+
     let builderHelper = null;
     let labHelper = null;
 
@@ -2348,51 +2300,137 @@ function parseVillageJSON(input) {
         } else if (h.data === 93000001) {
             labHelper = h;
         }
-        // 93000002 and other IDs are ignored per requirements
+        // 93000002 and other helper IDs are ignored per requirements
     });
 
     if (!builderHelper && !labHelper) {
         throw new Error("No apprentice helpers found: Neither Builder's Apprentice (ID 93000000) nor Lab Assistant (ID 93000001) is present in this file.");
     }
 
-    // Active building upgrades from 'buildings' array
+    // Inventory tracking: Supports multiple entries with the same ID but different levels, respecting cnt
+    const buildingInventory = [];
+
+    // 1. Home Village active building upgrades ('buildings' array)
     const activeBuildings = [];
     if (Array.isArray(data.buildings)) {
         data.buildings.forEach(b => {
-            if (b && typeof b.timer === "number" && b.timer > 0) {
-                // Do not treat gear_up as an active upgrade timer
-                if (b.gear_up && b.gear_up !== 0) return;
+            if (!b || typeof b.data !== "number") return;
 
-                const info = getEntityInfo(b.data, "🏠", "Building");
+            const count = (typeof b.cnt === "number" && b.cnt > 0) ? b.cnt : 1;
+            const level = typeof b.lvl === "number" ? b.lvl : 0;
+            const info = getEntityInfo(b.data, "🏠", "Building", { village: "home", type: "building" });
+
+            buildingInventory.push({
+                id: b.data,
+                name: info.name,
+                icon: info.icon,
+                lvl: level,
+                cnt: count,
+                village: "home",
+                category: info.category,
+                isUnknown: Boolean(info.isUnknown)
+            });
+
+            // Check active upgrade timer (do not treat gear_up or Builder Base entries as active Home Village building timers)
+            if (typeof b.timer === "number" && b.timer > 0) {
+                if (b.gear_up && b.gear_up !== 0) return;
+                if (info.village === "builderBase") return;
+
                 activeBuildings.push({
                     data: b.data,
                     name: info.name,
                     icon: info.icon,
-                    lvl: b.lvl || 0,
+                    lvl: level,
                     timer: b.timer,
                     formattedTimer: formatSecondsExact(b.timer),
                     parsedTimer: parseSecondsToDHMS(b.timer),
-                    recurrent: Boolean(b.helper_recurrent)
+                    recurrent: Boolean(b.helper_recurrent),
+                    village: "home",
+                    category: info.category,
+                    isUnknown: Boolean(info.isUnknown)
                 });
             }
         });
     }
 
-    // Active research timers from 'units' (and 'spells' for laboratory research)
+    // 2. Builder Base active building upgrades ('buildings2' array)
+    const builderBaseUpgrades = [];
+    if (Array.isArray(data.buildings2)) {
+        data.buildings2.forEach(b => {
+            if (!b || typeof b.data !== "number") return;
+
+            const count = (typeof b.cnt === "number" && b.cnt > 0) ? b.cnt : 1;
+            const level = typeof b.lvl === "number" ? b.lvl : 0;
+            const info = getEntityInfo(b.data, "🏠", "Building", { village: "builderBase", type: "building" });
+
+            buildingInventory.push({
+                id: b.data,
+                name: info.name,
+                icon: info.icon,
+                lvl: level,
+                cnt: count,
+                village: "builderBase",
+                category: info.category,
+                isUnknown: Boolean(info.isUnknown)
+            });
+
+            if (typeof b.timer === "number" && b.timer > 0) {
+                builderBaseUpgrades.push({
+                    data: b.data,
+                    name: info.name,
+                    icon: info.icon,
+                    lvl: level,
+                    timer: b.timer,
+                    formattedTimer: formatSecondsExact(b.timer),
+                    parsedTimer: parseSecondsToDHMS(b.timer),
+                    recurrent: Boolean(b.helper_recurrent),
+                    village: "builderBase",
+                    category: info.category,
+                    isUnknown: Boolean(info.isUnknown)
+                });
+            }
+        });
+    }
+
+    // 3. Traps recognition ('traps' and 'traps2' arrays)
+    if (Array.isArray(data.traps)) {
+        data.traps.forEach(t => {
+            if (!t || typeof t.data !== "number") return;
+            const info = getEntityInfo(t.data, "💣", "Trap", { village: "home", type: "trap" });
+            if (typeof t.timer === "number" && t.timer > 0) {
+                activeBuildings.push({
+                    data: t.data,
+                    name: info.name,
+                    icon: info.icon,
+                    lvl: typeof t.lvl === "number" ? t.lvl : 0,
+                    timer: t.timer,
+                    formattedTimer: formatSecondsExact(t.timer),
+                    parsedTimer: parseSecondsToDHMS(t.timer),
+                    recurrent: false,
+                    village: "home",
+                    category: "Trap",
+                    isUnknown: Boolean(info.isUnknown)
+                });
+            }
+        });
+    }
+
+    // 4. Active research timers from 'units' (and 'spells' for laboratory research)
     const activeResearch = [];
     if (Array.isArray(data.units)) {
         data.units.forEach(u => {
             if (u && typeof u.timer === "number" && u.timer > 0) {
-                const info = getEntityInfo(u.data, "⚔️", "Unit");
+                const info = getEntityInfo(u.data, "⚔️", "Unit", { village: "home", type: "unit" });
                 activeResearch.push({
                     data: u.data,
                     name: info.name,
                     icon: info.icon,
-                    lvl: u.lvl || 0,
+                    lvl: typeof u.lvl === "number" ? u.lvl : 0,
                     timer: u.timer,
                     formattedTimer: formatSecondsExact(u.timer),
                     parsedTimer: parseSecondsToDHMS(u.timer),
-                    type: "Troop"
+                    type: "Troop",
+                    isUnknown: Boolean(info.isUnknown)
                 });
             }
         });
@@ -2401,20 +2439,99 @@ function parseVillageJSON(input) {
     if (Array.isArray(data.spells)) {
         data.spells.forEach(s => {
             if (s && typeof s.timer === "number" && s.timer > 0) {
-                const info = getEntityInfo(s.data, "🧪", "Spell");
+                const info = getEntityInfo(s.data, "🧪", "Spell", { village: "home", type: "spell" });
                 activeResearch.push({
                     data: s.data,
                     name: info.name,
                     icon: info.icon,
-                    lvl: s.lvl || 0,
+                    lvl: typeof s.lvl === "number" ? s.lvl : 0,
                     timer: s.timer,
                     formattedTimer: formatSecondsExact(s.timer),
                     parsedTimer: parseSecondsToDHMS(s.timer),
-                    type: "Spell"
+                    type: "Spell",
+                    isUnknown: Boolean(info.isUnknown)
                 });
             }
         });
     }
+
+    // 4b. Active Home Village Hero upgrades ('heroes' array - each occupies one Home Village builder)
+    const activeHeroes = [];
+    if (Array.isArray(data.heroes)) {
+        data.heroes.forEach(h => {
+            if (!h || typeof h.data !== "number") return;
+            if (typeof h.timer === "number" && h.timer > 0) {
+                const info = getEntityInfo(h.data, "👑", "Hero", { village: "home", type: "hero" });
+                if (info.village === "builderBase") return;
+                activeHeroes.push({
+                    data: h.data,
+                    name: info.name,
+                    icon: info.icon,
+                    lvl: typeof h.lvl === "number" ? h.lvl : 0,
+                    timer: h.timer,
+                    formattedTimer: formatSecondsExact(h.timer),
+                    parsedTimer: parseSecondsToDHMS(h.timer),
+                    recurrent: Boolean(h.helper_recurrent),
+                    village: "home",
+                    category: "Hero",
+                    isUnknown: Boolean(info.isUnknown)
+                });
+            }
+        });
+    }
+
+    // 4c. Active Pet House upgrades ('pets' array - does NOT occupy a Home Village builder)
+    const activePets = [];
+    if (Array.isArray(data.pets)) {
+        data.pets.forEach(p => {
+            if (!p || typeof p.data !== "number") return;
+            if (typeof p.timer === "number" && p.timer > 0) {
+                const info = getEntityInfo(p.data, "🐾", "Pet", { village: "home", type: "pet" });
+                activePets.push({
+                    data: p.data,
+                    name: info.name,
+                    icon: info.icon,
+                    lvl: typeof p.lvl === "number" ? p.lvl : 0,
+                    timer: p.timer,
+                    formattedTimer: formatSecondsExact(p.timer),
+                    parsedTimer: parseSecondsToDHMS(p.timer),
+                    village: "home",
+                    category: "Pet",
+                    isUnknown: Boolean(info.isUnknown)
+                });
+            }
+        });
+    }
+
+    // 5. Dynamic Village Builder Detection:
+    // Computes total permanent builders without counting active upgrades,
+    // without counting Builder's Apprentice, and without hardcoding 6.
+    let standardBuilders = 0;
+    if (Array.isArray(data.buildings)) {
+        data.buildings.forEach(b => {
+            if (b && b.data === 1000015) {
+                standardBuilders += (typeof b.cnt === "number" && b.cnt > 0) ? b.cnt : 1;
+            }
+        });
+    }
+    const hasBobHut = Array.isArray(data.buildings) && data.buildings.some(b => b && b.data === 1000064);
+    const hasMasterBuilder = Array.isArray(data.buildings2) && data.buildings2.some(b => b && b.data === 1000047);
+    const extraBuilders = (hasBobHut || hasMasterBuilder) ? 1 : 0;
+    const totalBuilders = Math.min(6, standardBuilders + extraBuilders);
+
+    const activeHomeBuildingUpgrades = activeBuildings.filter(b => b.village === "home").length;
+    const activeHeroUpgrades = activeHeroes.length;
+    const activeBuilders = activeHomeBuildingUpgrades + activeHeroUpgrades;
+    const busyBuilders = activeBuilders;
+    const freeBuilders = Math.max(0, totalBuilders - activeBuilders);
+
+    // 6. Diagnostic report of unrecognized IDs
+    const activeDb = getCocDatabase();
+    const dbDiagnostics = (activeDb && activeDb.diagnostics) ? activeDb.diagnostics : { unknownBuildings: [], unknownTraps: [], unknownEntities: [] };
+    const unknownBuildings = Array.from(new Set(dbDiagnostics.unknownBuildings || []));
+    const unknownTraps = Array.from(new Set(dbDiagnostics.unknownTraps || []));
+    const unknownEntities = Array.from(new Set(dbDiagnostics.unknownEntities || []));
+    const hasUnknowns = unknownBuildings.length > 0 || unknownTraps.length > 0 || unknownEntities.length > 0;
 
     return {
         tag: data.tag || null,
@@ -2424,7 +2541,28 @@ function parseVillageJSON(input) {
         builderCooldown: builderHelper ? parseCooldownSeconds(builderHelper.helper_cooldown) : null,
         labCooldown: labHelper ? parseCooldownSeconds(labHelper.helper_cooldown) : null,
         activeBuildings,
-        activeResearch
+        activeHeroes,
+        activePets,
+        builderBaseUpgrades,
+        activeResearch,
+        inventory: buildingInventory,
+        builderCount: totalBuilders,
+        standardBuilders,
+        extraBuilders,
+        hasBobHut,
+        hasMasterBuilder,
+        activeHomeBuildingUpgrades,
+        activeHeroUpgrades,
+        activeBuilders,
+        busyBuilders,
+        freeBuilders,
+        diagnostics: {
+            hasUnknowns,
+            unknownBuildings,
+            unknownTraps,
+            unknownEntities,
+            totalUnknown: unknownBuildings.length + unknownTraps.length + unknownEntities.length
+        }
     };
 }
 
@@ -2483,6 +2621,17 @@ function showErrorModal(message) {
     openModal();
 }
 
+function getBuilderApprenticeTargets(parsed) {
+    if (!parsed) return [];
+    const buildings = Array.isArray(parsed.activeBuildings)
+        ? parsed.activeBuildings.filter(b => b && b.village === "home" && typeof b.timer === "number" && b.timer > 0)
+        : [];
+    const heroes = Array.isArray(parsed.activeHeroes)
+        ? parsed.activeHeroes.filter(h => h && h.village === "home" && typeof h.timer === "number" && h.timer > 0)
+        : [];
+    return buildings.concat(heroes);
+}
+
 function renderImportModal(parsed) {
     currentImportData = parsed;
 
@@ -2491,9 +2640,30 @@ function renderImportModal(parsed) {
     const footer = document.getElementById("modal-footer");
 
     const tagBadge = parsed.tag ? `<span class="tag-pill">${escapeHTML(parsed.tag)}</span>` : "";
-    title.innerHTML = `<span>📥 Import Village Export</span> ${tagBadge}`;
+    const builderBadge = `<span class="tag-pill" style="background: rgba(230, 160, 40, 0.15); color: #ffbe4a; border-color: rgba(230, 160, 40, 0.35);">🔨 ${parsed.builderCount} Builders (${parsed.busyBuilders} busy)</span>`;
+    title.innerHTML = `<span>📥 Import Village Export</span> ${tagBadge} ${builderBadge}`;
 
-    // 1. Helper Summary HTML
+    // Diagnostic Notice Banner if unknown IDs were detected
+    let diagnosticHTML = "";
+    if (parsed.diagnostics && parsed.diagnostics.hasUnknowns) {
+        const unknownList = []
+            .concat(parsed.diagnostics.unknownBuildings.map(id => `Building ID #${id}`))
+            .concat(parsed.diagnostics.unknownTraps.map(id => `Trap ID #${id}`))
+            .concat(parsed.diagnostics.unknownEntities.map(id => `Entity ID #${id}`));
+
+        diagnosticHTML = `
+            <div class="modal-section" style="background: rgba(255, 170, 0, 0.08); border: 1px solid rgba(255, 170, 0, 0.3); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px;">
+                <div style="font-weight: 700; color: #ffbe4a; font-size: 13px; margin-bottom: 4px;">⚠️ Diagnostic Notice: Unrecognized Structures Detected</div>
+                <div style="font-size: 12px; color: #c4c7db; line-height: 1.5;">
+                    The following unrecognized IDs were encountered and safely labeled without guessing:
+                    <strong style="color: #ffbe4a;">${escapeHTML(unknownList.join(", "))}</strong>.
+                    These items are displayed with their ID numbers so they can be easily verified and added.
+                </div>
+            </div>
+        `;
+    }
+
+    // 1. Helper & Builder Summary HTML
     const labLvl = parsed.labHelper ? Math.max(1, Math.min(CONFIGS.lab.maxLevel, parsed.labHelper.lvl)) : null;
     const labCd = parsed.labCooldown;
     const labCdFormatted = labCd ? (labCd.totalSeconds > 0 ? formatSecondsExact(labCd.totalSeconds) : "Ready (0m)") : "--";
@@ -2503,9 +2673,10 @@ function renderImportModal(parsed) {
     const builderCdFormatted = builderCd ? (builderCd.totalSeconds > 0 ? formatSecondsExact(builderCd.totalSeconds) : "Ready (0m)") : "--";
 
     let helpersHTML = `
+        ${diagnosticHTML}
         <div class="modal-section">
-            <div class="modal-section-title">👥 Detected Helpers</div>
-            <div class="helper-summary-grid">
+            <div class="modal-section-title">👥 Detected Helpers &amp; Builders</div>
+            <div class="helper-summary-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
                 <div class="helper-summary-card">
                     <div class="name">🧪 Lab Assistant</div>
                     ${parsed.labHelper ? `
@@ -2524,32 +2695,49 @@ function renderImportModal(parsed) {
                         <div class="detail" style="color: #888ba2;">Not found in export (current values kept)</div>
                     `}
                 </div>
+                <div class="helper-summary-card">
+                    <div class="name">🛖 Village Builders</div>
+                    <div class="detail">Total Builders: <span class="highlight-val">${parsed.builderCount}</span> (${parsed.standardBuilders} standard${parsed.extraBuilders > 0 ? ' + 1 B.O.B / Master Builder' : ''})</div>
+                    <div class="detail">Builder Activity: <span class="highlight-val">${parsed.busyBuilders} active</span> (${parsed.activeHomeBuildingUpgrades || 0} buildings + ${parsed.activeHeroUpgrades || 0} heroes, ${parsed.freeBuilders} free)</div>
+                </div>
             </div>
         </div>
     `;
 
-    // 2. Building Upgrades HTML (for Builder's Apprentice)
+    // 2. Building & Hero Upgrades HTML (for Builder's Apprentice)
+    const builderTargets = getBuilderApprenticeTargets(parsed);
+    const buildingTargetCount = builderTargets.filter(t => t.category !== "Hero").length;
+    const heroTargetCount = builderTargets.filter(t => t.category === "Hero").length;
+
     let buildingsHTML = `
         <div class="modal-section">
             <div class="modal-section-title">🔨 Builder's Apprentice Upgrade</div>
     `;
 
-    if (parsed.activeBuildings.length > 0) {
+    if (builderTargets.length > 0) {
+        const subtitleText = builderTargets.length === 1
+            ? "Active upgrade detected:"
+            : (heroTargetCount > 0
+                ? `Detected ${builderTargets.length} active upgrades (${buildingTargetCount} buildings + ${heroTargetCount} heroes). Select which one to track:`
+                : `Detected ${builderTargets.length} active upgrades. Select which one to track:`);
+
         buildingsHTML += `
             <div class="modal-section-subtitle">
-                ${parsed.activeBuildings.length === 1 ? "Active upgrade detected:" : `Detected ${parsed.activeBuildings.length} active upgrades. Select which one to track:`}
+                ${subtitleText}
             </div>
             <div class="timer-choice-list" id="building-timer-choices">
         `;
 
-        parsed.activeBuildings.forEach((b, idx) => {
+        builderTargets.forEach((b, idx) => {
             const isSelected = idx === 0;
             const recurrentBadge = b.recurrent ? '<span class="tag-badge">Recurrent</span>' : '';
+            const heroBadge = b.category === "Hero" ? '<span class="tag-badge">Hero</span>' : '';
+            const unknownBadge = b.isUnknown ? '<span class="tag-badge" style="background: rgba(255, 170, 0, 0.2); color: #ffbe4a; border-color: rgba(255, 170, 0, 0.4);">Unknown ID</span>' : '';
             buildingsHTML += `
                 <label class="timer-choice-item ${isSelected ? 'selected' : ''}">
                     <input type="radio" name="import-selected-building" value="${idx}" ${isSelected ? 'checked' : ''}>
                     <div class="timer-choice-info">
-                        <span class="item-name">${b.icon} ${escapeHTML(b.name)} (Lv. ${b.lvl})${recurrentBadge}</span>
+                        <span class="item-name">${b.icon} ${escapeHTML(b.name)} (Lv. ${b.lvl})${heroBadge}${recurrentBadge}${unknownBadge}</span>
                         <span class="item-time">${b.formattedTimer}</span>
                     </div>
                 </label>
@@ -2697,8 +2885,9 @@ function applyImport(data, buildingIdx, researchIdx) {
             }
         }
 
-        if (buildingIdx >= 0 && data.activeBuildings[buildingIdx]) {
-            const bld = data.activeBuildings[buildingIdx];
+        const builderTargets = getBuilderApprenticeTargets(data);
+        if (buildingIdx >= 0 && builderTargets[buildingIdx]) {
+            const bld = builderTargets[buildingIdx];
             document.getElementById("builder-days").value = String(bld.parsedTimer.days);
             document.getElementById("builder-hours").value = String(bld.parsedTimer.hours);
             document.getElementById("builder-minutes").value = String(bld.parsedTimer.minutes);
